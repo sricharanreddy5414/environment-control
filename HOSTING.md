@@ -22,17 +22,31 @@ Do not set `UM_COST_EXPLORER`, `UM_CE_ACCESS_KEY_ID`, `UM_CE_SECRET_ACCESS_KEY`,
 
 ## Streamlit Community Cloud
 
-This needs a GitHub repository you administer. The Origin repository is not a GitHub remote, so Community Cloud cannot see it until you push a copy there. Do that only if you approve it.
+Community Cloud deploys only from GitHub. The private Origin repository is not a GitHub remote. Create the GitHub repository yourself and sign in at GitHub in the browser. Do not paste a password or token into chat, and do not put AWS keys in Streamlit secrets.
 
-1. Push the `main` branch to a GitHub repository you control.
-2. Sign in at [share.streamlit.io](https://share.streamlit.io) with that GitHub user.
-3. Choose **Create app**, then **Yup, I have an app**.
-4. Set the repository, branch `main`, and main file path `dashboard/app.py`.
-5. Open **Advanced settings**. Choose Python 3.12. Leave Secrets empty.
-6. Deploy. Wait until the app shows the SIMULATED banner. Click one other sidebar page and confirm it renders.
-7. If the page stays on placeholders, reboot the app from the Cloud menu. A proxy in front of Streamlit must forward `Upgrade` and `Connection` on `/_stcore/stream`. Community Cloud does that itself.
+1. Open [share.streamlit.io](https://share.streamlit.io).
+2. Sign in with the GitHub account that owns the published repository.
+3. Choose **Create app**.
+4. Choose the published `environment-control` repository. If it is not listed, the GitHub copy does not exist yet or this GitHub user cannot see it.
+5. Select branch `main`.
+6. Set the main file path to `dashboard/app.py`.
+7. Open **Advanced settings** and select Python 3.12 if that choice is offered. Community Cloud’s default is 3.12.
+8. Leave Secrets empty. Do not set `UM_COST_EXPLORER`, `AWS_ACCESS_KEY_ID`, or `AWS_SECRET_ACCESS_KEY`.
+9. Deploy the application.
+10. Wait until the build log finishes and the app status is running.
+11. Open the public URL that Community Cloud shows. Do not guess it.
+12. Verify the dashboard with the checklist in `GITHUB_PUBLICATION_REPORT.md`. The banner must say SIMULATED, and the account IDs must say PLACEHOLDER.
 
-The public URL is not live until those steps succeed. This repository has not been through them.
+### If the build or the page fails
+
+- **Missing dependencies.** `requirements.txt` at the repository root must be the file Community Cloud installs. Do not add a second package file. The pins are Streamlit 1.68.0, Plotly 7.2.0, pandas 3.1.2, boto3 1.44.20, pytest 9.2.0, and PyYAML 6.0.4. boto3 is installed and unused unless some other program sets the live flag. The dashboard does not.
+- **ModuleNotFoundError.** The entrypoint must be `dashboard/app.py` from the repository root, not a copy of that file moved to the root. `dashboard/app.py` adds `src` and `dashboard` to the import path.
+- **Streamlit startup errors.** Reboot the app from the Community Cloud menu after a failed start. Confirm `main` contains `dashboard/app.py` and `.streamlit/config.toml`. That config file does not pin `server.address` or `server.port`.
+- **File permission errors.** Do not chmod secrets into the repo. `.streamlit/secrets.toml` is gitignored. Leave Secrets empty.
+- **WebSocket issues.** The browser must be able to open `/_stcore/stream`. A page of grey placeholders with `/_stcore/health` still returning `ok` means the proxy dropped the upgrade. Community Cloud forwards it. Reboot once. Do not put nginx rules or AWS endpoints in the secrets.
+- **Missing application files.** The main file path is exactly `dashboard/app.py`. Branch is `main`. If Community Cloud says the file is missing, the GitHub branch does not have that commit yet.
+
+No public Streamlit URL has been opened from this project.
 
 ## Docker
 
