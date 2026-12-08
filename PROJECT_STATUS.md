@@ -68,7 +68,7 @@ Vercel cannot run this Streamlit process. `HOSTING.md` is the deployment path: S
 
 GitHub `main` is https://github.com/sricharanreddy5414/environment-control. The public dashboard is https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app. It was opened without a sign-in at 6:28 PM IST. The figures are simulated. No AWS resource was created.
 
-Three hosted runs of Terraform validation completed. The format, validate, and test job succeeded, and the OPA job succeeded. The Python job failed because `opa` was not on that job's PATH: 30 passed, 2 failed. That is a hosted result, not a local one. The workflow file was then changed to install OPA 1.23.0 before pytest. A later hosted run is not a pass until GitHub reports it.
+Three hosted runs of Terraform validation completed. The format, validate, and test job succeeded, and the OPA job succeeded. The Python job failed because `opa` was not on that job's PATH: 30 passed, 2 failed. That is a hosted result, not a local one. The workflow file was then changed to install OPA 1.23.0 before pytest. Run 48068860772 completed at 6:51 PM IST with all three jobs successful, including pytest 32 passed. That run did not apply infrastructure.
 
 GitHub environments `development`, `staging`, and `production` are not configured. Actions variables `AWS_DEPLOY_ROLE_ARN` and `TF_STATE_BUCKET` are unset. Deploy workflows were not dispatched.
 

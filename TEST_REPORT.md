@@ -123,7 +123,9 @@ Three push runs of `Terraform validation` completed on `sricharanreddy5414/envir
 | [48064639533](https://github.com/sricharanreddy5414/environment-control/actions/runs/48064639533) | success | success | failure |
 | [48065778235](https://github.com/sricharanreddy5414/environment-control/actions/runs/48065778235) | success | success | failure |
 
-The Python log for run 48064560798 and run 48065778235 says `PolicyGateError: opa is not on PATH`, then `2 failed, 30 passed`. The failed tests are `test_compliant_fixture_has_no_denials` and `test_public_ssh_fixture_is_denied`. Secret scan and workflow review did not run in those jobs because pytest stopped the job. The workflow file was changed afterward to install OPA 1.23.0 before pytest. This report does not mark that later hosted run as passed.
+The Python log for run 48064560798 and run 48065778235 says `PolicyGateError: opa is not on PATH`, then `2 failed, 30 passed`. The failed tests are `test_compliant_fixture_has_no_denials` and `test_public_ssh_fixture_is_denied`. Secret scan and workflow review did not run in those jobs because pytest stopped the job. The workflow file was changed afterward to install OPA 1.23.0 before pytest.
+
+The next hosted run, [48068860772](https://github.com/sricharanreddy5414/environment-control/actions/runs/48068860772), completed at 6:51 PM IST (13:21:32 UTC) on commit `9e3030ae9381c8a6489846a043382b855ada3306`. All three jobs succeeded. Terraform test logged 29 passed and 0 failed. OPA logged `PASS: 19/19`. Pytest logged `32 passed in 1.17s`. The secret scan logged `secret scan: no findings`. The workflow review logged `workflow review: approval model holds`. This run did not apply infrastructure.
 
 The repository environments list was empty. Actions variables `AWS_DEPLOY_ROLE_ARN` and `TF_STATE_BUCKET` were unset. No deploy workflow was dispatched.
 

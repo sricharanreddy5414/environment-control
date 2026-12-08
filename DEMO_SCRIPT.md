@@ -61,7 +61,7 @@ Say:
 
 Then say the hosted result exactly:
 
-> GitHub has run the validation workflow. The Terraform job and the OPA job succeeded. The Python job failed on three runs because opa was not installed on that job. The workflow now installs OPA before pytest. I will not call the next hosted run a pass until GitHub shows it. Local tests are a different record.
+> GitHub has run the validation workflow. Three earlier runs passed Terraform and OPA and failed Python because opa was not installed on that job. After that install, run 48068860772 completed at 6:51 PM IST with all three jobs successful: 29 Terraform tests, OPA 19 of 19, and pytest 32 passed. That is a hosted result. It still did not apply anything. Local tests are a separate record in the same report.
 
 ## 4:20 – 5:50. Dashboard
 
