@@ -1,93 +1,91 @@
-# Demonstration script
+# Project explanation script
 
-About six and a half minutes. Speak the lines. Run the commands. Do not log in to AWS, do not run `terraform apply`, and do not dispatch a deploy workflow.
+About six and a half minutes. Read the lines in order. Do not log in to AWS, do not run `terraform apply`, and do not dispatch a deploy workflow.
 
-If a command fails, read the output. Do not describe `TEST_REPORT.md` as if that failure just passed.
+Use the public dashboard when you demonstrate the pages:
 
-## 0:00 – 0:45. What this is
+https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app
 
-Say:
+The repository on screen is:
 
-> This is a local design for a three-environment Terraform platform: development, staging, and production. The modules, the remote-state bucket, the organization, the policies, and the GitHub workflows are in the repository. None of them have been applied. There is no AWS account, no VPC, and no bill. The account IDs 111111111111, 222222222222, 333333333333, and 444444444444 are placeholders. Every cost, health, and deployment figure in the dashboard is simulated.
+https://github.com/sricharanreddy5414/environment-control
 
-Show the first paragraph of `README.md`.
+If a command fails, read the output. Do not describe an older result as if that failure just passed. Local results and GitHub Actions results are different, and both are in `TEST_REPORT.md`.
 
-## 0:45 – 1:30. Safety switches
-
-Open `terraform/environments/prod/terraform.tfvars`. Point at:
-
-- `account_id = "444444444444"`
-- `enable_nat_gateway = false`
-- `sse_algorithm = "aws:kms"`
-- `data_classification = "confidential"`
-- `github_org = "REPLACE_GITHUB_ORG"`
+## 0:00 – 0:45. Problem
 
 Say:
 
-> Production cannot plan until confirm_apply is set, and it still refuses a NAT Gateway. The deploy role denies creating NAT Gateways, instances, and RDS. I will not turn those switches on.
+> A shared Terraform root makes development and production change the same state, with the same approval path. A public bucket or an open security group can then ship because nothing checks the plan. This project designs development, staging, and production as separate roots, separate state keys, and, later, separate AWS accounts. The constraint for the internship was to show that design without creating the accounts or the resources. Nothing in this repository has been applied. There is no VPC, no state bucket, and no bill.
 
-Open `terraform/modules/iam/policies.tf` and show `DenyUnapprovedPaidServicesAndLongLivedCredentials`.
+Show the first paragraphs of `README.md`, including the two published URLs.
 
-## 1:30 – 3:00. Policies and tests
+## 0:45 – 1:30. Architecture
 
-From the repository root, with the virtualenv already installed:
+Open `ARCHITECTURE.md` and the account table in `SUBMISSION_REPORT.md`.
+
+Say:
+
+> The target is one management account and one account per environment. The IDs 111111111111, 222222222222, 333333333333, and 444444444444 are placeholders. Management would hold the state bucket. Each environment would keep its own state key. GitHub Actions would assume a role with OIDC, not a long-lived access key. That diagram is the design. It is not a map of live accounts.
+
+## 1:30 – 2:30. Terraform environments
+
+Open `terraform/environments/prod/terraform.tfvars`. Point at the placeholder account ID, `enable_nat_gateway = false`, `sse_algorithm = "aws:kms"`, and `github_org = "REPLACE_GITHUB_ORG"`.
+
+Say:
+
+> Dev uses 10.10.0.0/16 and AES256. Staging uses 10.20.0.0/16. Production uses 10.30.0.0/16, a customer managed key, and a confidential classification. Each root refuses to plan until confirm_apply is true. Production also refuses a NAT Gateway. The modules cover tags, networking, S3, IAM, monitoring, and budgets. NAT, flow logs, EC2, and RDS stay off. I am not going to turn them on.
+
+## 2:30 – 3:30. Security and OPA
+
+From the repository root:
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
 opa test policies
 PYTHONPATH=src .venv/bin/python scripts/opa_check_plan.py testdata/plans/public_ssh.json
 echo "public_ssh_exit:$?"
-PYTHONPATH=src .venv/bin/python scripts/opa_check_plan.py testdata/plans/compliant.json
 ```
 
 Say, after the public SSH command exits 1:
 
-> That exit is the negative test. The policy denied a world SSH rule. The compliant plan should print no denials.
+> That exit is the negative test. The policy denied a world SSH rule. The policies also deny public S3 access, missing encryption, missing tags, unapproved NAT, and weak production settings. The compliant fixture is the opposite case, and it is recorded as exit 0 in the test report. The deploy role denies creating NAT Gateways, instances, and RDS. No penetration test was run.
 
-If you have another minute, run one Terraform root instead of the full suite:
+## 3:30 – 4:20. CI/CD
 
-```bash
-terraform -chdir=terraform/environments/prod test
-```
+Open `.github/workflows/deploy-prod.yml` and `.github/workflows/terraform-validation.yml`.
 
 Say:
 
-> The full twelve-root suite was run on 8 December 2026 and finished at 5:38 PM IST with 29 passed and 0 failed. Pytest was 24 passed. Those commands are in TEST_REPORT.md. I am not going to claim a GitHub Actions run, because these workflows have not executed on a hosted runner.
+> A push or a pull request runs validation only. It does not apply. Development, staging, and production deploys start only from workflow_dispatch. Production also requires the phrase deploy-production and the GitHub environment named production. Those environments are not configured yet. I checked: the environments list was empty, and the deploy role variable is unset. I am not going to dispatch a deploy.
 
-## 3:00 – 5:15. Dashboard
+Then say the hosted result exactly:
 
-```bash
-.venv/bin/python -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8741
-```
+> GitHub has run the validation workflow. The Terraform job and the OPA job succeeded. The Python job failed on three runs because opa was not installed on that job. The workflow now installs OPA before pytest. I will not call the next hosted run a pass until GitHub shows it. Local tests are a different record.
 
-Open the URL Streamlit prints. On each page, read the banner. It begins with SIMULATED.
+## 4:20 – 5:50. Dashboard
 
-1. Executive overview. Placeholder account map. NAT callout is a planning estimate of about $32.85, not a bill.
-2. Production. Encryption `aws:kms`, NAT disabled, state key `env/prod/terraform.tfstate`. The health line is a simulated approval wait, not an AWS alarm.
-3. Promotion pipeline. Production is blocked until the manual gates are present.
-4. Approval gates. Production needs the phrase `deploy-production` and the GitHub environment `production`.
-5. Cost breakdown. Service rows and the budget ceilings $25, $75, and $200.
-6. Recovery status. Design checks read the repository. The drill table says the steps were not run.
+Open https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app. On each page, read the banner. It begins with SIMULATED.
 
-Say:
-
-> The recovery checks are the one local reading of this checkout. They pass when the files still match the design. They do not mean a bucket exists.
-
-## 5:15 – 6:15. CI that has not run
-
-Open `.github/workflows/deploy-prod.yml`. Show:
-
-- `on` contains only `workflow_dispatch`
-- apply exits unless `confirmation` is `deploy-production`
-- the apply job `needs` the approve job
-- both jobs set `environment: production`
+1. Executive overview. Four placeholder account IDs. The spend chart is a sample, about $0.38, $0.72, and $1.52. The NAT figure is a planning estimate, not a bill.
+2. Production. Encryption `aws:kms`, NAT disabled, state key `env/prod/terraform.tfstate`.
+3. Promotion pipeline. Production stays blocked until the manual gates are present.
+4. Approval gates. Read the list that still requires explicit approval, including apply, account creation, bootstrap, NAT, and Cost Explorer.
+5. Monthly cost charts. The titles say SIMULATED. December is a partial sample through 8 December 2026.
+6. Recovery status. Ten allowlisted documents. File contents are not shown. The drill steps say "not run".
 
 Say:
 
-> A pull request runs validation and does not apply. Production cannot start from a push. Required reviewers still have to be set on the GitHub environment after a repository exists. The workflow file cannot do that by itself.
+> This site does not call AWS. Health, cost, and deployment history are simulated. A passing recovery row means the document is on the allowlist. It does not mean a bucket exists.
 
-## 6:15 – 6:45. Close
+## 5:50 – 6:30. Testing evidence
 
 Say:
 
-> What is implemented is the Terraform, the OPA policies, the workflow files, the cost model, and this dashboard. What is simulated is cost, health, and deployment history. What is not done is AWS bootstrap, account creation, and any apply. The next step, only with explicit approval, is DEPLOYMENT_GUIDE.md. I have not taken that step.
+> On 8 December 2026, a local pass from 6:39 PM to 6:40 PM IST recorded fmt clean, 12 validates clean, 29 Terraform tests passed, OPA 19 of 19, and pytest 32 passed. The secret scan found nothing, and the workflow review said the approval model holds. An earlier local pass at 5:38 PM IST is the same Terraform count. The hosted Python failure is also written down. I am not mixing those two.
+
+## 6:30 – 7:00. Limitations
+
+Say:
+
+> What is implemented is the Terraform, the policies, the workflow files, the cost model, and this dashboard. What is simulated is cost, health, and deployment history. What is not done is AWS bootstrap, account creation, GitHub environment reviewers, and any apply. The videos can be recorded from this script and from the short experience script. The Unified Mentor portal is still mine to submit. I have not submitted it, and I have not deployed the platform.

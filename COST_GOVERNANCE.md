@@ -2,6 +2,8 @@
 
 No AWS bill exists for this project. No budget notification has been sent. The dollar figures in the dashboard and in `COST_ESTIMATION.md` are a **SIMULATED** planning model. They are not Cost Explorer results and they are not a measured run rate.
 
+The same model is what the public dashboard shows: https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app. Source: https://github.com/sricharanreddy5414/environment-control. The hosted app does not call Cost Explorer. Live mode is not enabled.
+
 ## What is implemented
 
 - Every environment must carry `Project`, `Environment`, `Owner`, `CostCenter`, `ManagedBy`, and `DataClassification`. The tagging module rejects an unknown environment and rejects an override of those keys.
@@ -33,4 +35,4 @@ The planning full-month rates are $1.50 dev, $2.80 staging, and $5.90 production
 
 ## Reporting
 
-Local reporting is the Streamlit cost breakdown and the monthly charts. Both pages carry the SIMULATED banner. `make verify` does not call AWS. A future live reading would still leave deployment history and health on sample data. The banner switches to a Cost Explorer label only for the cost numbers, and only after a successful live call.
+Local reporting is the Streamlit cost breakdown and the monthly charts. Both pages carry the SIMULATED banner, including on the public site. `make verify` does not call AWS. `dashboard/views.py` ignores `UM_COST_EXPLORER` and does not build a Cost Explorer client, so the public banner does not switch to a live label. Deployment history and health stay on sample data.

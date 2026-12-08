@@ -2,6 +2,13 @@
 
 Local-only internship project for Unified Mentor. The repository is a complete Terraform, policy, CI, and dashboard design for three AWS accounts. **Nothing in this repository has been applied to AWS.** `terraform apply`, account creation, NAT Gateways, EC2, and RDS are intentionally unavailable until you approve them.
 
+Published copies, checked on 8 December 2026:
+
+- GitHub: https://github.com/sricharanreddy5414/environment-control
+- Dashboard: https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app
+
+The public dashboard uses the same simulated cost, health, and deployment history as the local app. It does not call AWS. Account IDs remain placeholders. The two videos and the Unified Mentor portal submission are still pending.
+
 ## What you can do today
 
 - Review the Terraform modules and the dev, staging, and production roots.
@@ -30,9 +37,9 @@ python3 -m venv .venv
 .venv/bin/python -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8741
 ```
 
-Open the local URL Streamlit prints. The sidebar moves through the eleven review sections. Every cost, health, and deployment figure is SIMULATED, and account IDs are PLACEHOLDER. The dashboard does not call AWS.
+Open the local URL Streamlit prints, or the public dashboard linked above. The sidebar moves through the eleven review sections. Every cost, health, and deployment figure is SIMULATED, and account IDs are PLACEHOLDER. The dashboard does not call AWS.
 
-Hosting is documented in `HOSTING.md`. The Grok Build publisher runs this repository as a Vercel Python function, which cannot start Streamlit. Do not point that publisher at this app.
+Hosting is documented in `HOSTING.md`. Streamlit Community Cloud runs this app. Vercel’s Python function host cannot start Streamlit, so do not point that publisher at this app.
 
 ## Run the checks
 
@@ -47,7 +54,7 @@ opa test policies -v
 .venv/bin/pytest
 ```
 
-`make verify` runs that set and writes `artifacts/last-verification.json`. Details and the actual results are in `TEST_REPORT.md`.
+`make verify` runs that set and writes `artifacts/last-verification.json`. Details and the actual results are in `TEST_REPORT.md`. Those results are local. GitHub Actions results are a separate record in the same file. A green local run is not a green hosted check, and a hosted check is not an AWS deployment.
 
 ## Safety switches
 
@@ -65,6 +72,6 @@ Account IDs, bucket suffixes, the GitHub organization, and `platform-alerts@exam
 
 ## Documents
 
-`ARCHITECTURE.md`, `SECURITY.md`, `COST_GOVERNANCE.md`, `COST_ESTIMATION.md`, `DEPLOYMENT_GUIDE.md`, `RECOVERY_GUIDE.md`, `RECOVERY_PLAN.md`, `CHANGE_MANAGEMENT.md`, `DEMO_GUIDE.md`, `DEMO_SCRIPT.md`, `TEST_REPORT.md`, `SUBMISSION_REPORT.md`, `docs/Multi-Environment-IaC-Platform-Report.pdf`, `FINAL_PROJECT_REPORT.md`, `FINAL_SUBMISSION_CHECKLIST.md`, `PUBLICATION_SECURITY_REPORT.md`, `HOSTING.md`, `GITHUB_PUBLICATION_REPORT.md`, `FINAL_SUBMISSION_LINKS.md`, `REQUIREMENTS_TRACEABILITY.md`, and `PROJECT_STATUS.md`.
+`ARCHITECTURE.md`, `SECURITY.md`, `COST_GOVERNANCE.md`, `COST_ESTIMATION.md`, `DEPLOYMENT_GUIDE.md`, `RECOVERY_GUIDE.md`, `RECOVERY_PLAN.md`, `CHANGE_MANAGEMENT.md`, `DEMO_GUIDE.md`, `DEMO_SCRIPT.md`, `INTERNSHIP_EXPERIENCE_SCRIPT.md`, `TEST_REPORT.md`, `SUBMISSION_REPORT.md`, `docs/Multi-Environment-IaC-Platform-Report.pdf`, `FINAL_PROJECT_REPORT.md`, `FINAL_SUBMISSION_CHECKLIST.md`, `PUBLICATION_SECURITY_REPORT.md`, `HOSTING.md`, `GITHUB_PUBLICATION_REPORT.md`, `FINAL_SUBMISSION_LINKS.md`, `REQUIREMENTS_TRACEABILITY.md`, and `PROJECT_STATUS.md`.
 
 `SUBMISSION_REPORT.md` is the print source for the PDF. Account IDs in every document are placeholders. Cost, health, and deployment figures are simulated unless a sentence says they came from a local file review.

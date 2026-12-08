@@ -41,23 +41,29 @@ After adding the staging `confirm_apply` refusal test, `terraform fmt -check` wa
 
 An earlier pass the same day at 5:22 PM IST is the first half of `TEST_REPORT.md`.
 
+A polish pass from 6:39 PM to 6:40 PM IST is also in `TEST_REPORT.md`: fmt clean, 12 validates clean, Terraform tests 29 passed, OPA 19/19, pytest 32 passed, secret scan clean, workflow review clean. Those are local results. The hosted Python job had already failed because OPA was missing, and that failure is recorded separately.
+
 ## Remaining manual tasks
 
-1. Create the GitHub repository you will submit, if you want one. This review did not create it and did not push.
-2. On that repository, create GitHub environments `development`, `staging`, and `production`, and add required reviewers on staging and production.
+1. In GitHub settings for https://github.com/sricharanreddy5414/environment-control, create environments named exactly `development`, `staging`, and `production`. On staging and production, turn on required reviewers and add yourself. The environments API on 8 December 2026 returned no environments, so this is not done.
+2. Do not add AWS access keys. Leave Actions variables `AWS_DEPLOY_ROLE_ARN` and `TF_STATE_BUCKET` unset until an approved deployment. Both were unset when checked the same day. Do not run the deploy workflows.
 3. Replace `REPLACE_GITHUB_ORG`, `name_suffix=example`, placeholder account IDs, and `platform-alerts@example.com` only when you approve a real deploy.
 4. Do not run `terraform apply`, bootstrap, or account creation until you have approved the cost. `DEPLOYMENT_GUIDE.md` is the sequence. It is not an instruction to run it now.
 5. Upload `docs/Multi-Environment-IaC-Platform-Report.pdf` wherever Unified Mentor asks for the report.
-6. Record the demonstration from `DEMO_SCRIPT.md` if the evaluation requires a video.
+6. Record the project explanation from `DEMO_SCRIPT.md` and the short experience video from `INTERNSHIP_EXPERIENCE_SCRIPT.md`.
 7. Submit through the Unified Mentor portal yourself. This review cannot see that portal.
 
 ## GitHub repository publication status
 
-Not published. No github.com repository was created for this submission during the review. Workflow files have not run on GitHub-hosted runners.
+Published: https://github.com/sricharanreddy5414/environment-control
+
+Hosted Actions have run the validation workflow on push. They have not applied infrastructure. The results, including the Python job failure before OPA was added to that job, are in `TEST_REPORT.md`. GitHub environments and Actions variables are not configured.
 
 ## Dashboard publication status
 
-Not published. This review did not publish the app and did not accept publishing terms. Run it locally with the command in `DEMO_SCRIPT.md`.
+Published: https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app
+
+Opened without a sign-in on 8 December 2026 at 6:28 PM IST. The figures are simulated. Streamlit secrets were left empty.
 
 ## PDF report status
 
@@ -65,14 +71,12 @@ Generated locally from `SUBMISSION_REPORT.md` as `docs/Multi-Environment-IaC-Pla
 
 ## Video recording status
 
-Not recorded.
+Not recorded. Scripts are `DEMO_SCRIPT.md` and `INTERNSHIP_EXPERIENCE_SCRIPT.md`.
 
 ## Unified Mentor submission status
 
-Not submitted. The local project can be reviewed from a clone. Portal submission, the GitHub remote you choose, and any required video are still yours to complete.
+Not submitted. The GitHub repository and the public dashboard exist. Portal submission is still yours to complete after both videos are recorded.
 
 ## Ready or not
 
-The repository is ready for a local internship review: clone it, follow `README.md`, and use `DEMO_SCRIPT.md`.
-
-It is not a finished submission until you publish the Git repository you intend to hand in, upload the PDF, and complete whatever video or portal step the mentor assigned. Do not describe the platform as deployed.
+A reviewer can open the GitHub repository and the public dashboard. AWS infrastructure has not been deployed. The submission is not finished until both videos are recorded and you submit the portal form yourself.

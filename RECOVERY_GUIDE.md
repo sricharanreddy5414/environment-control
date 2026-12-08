@@ -2,6 +2,8 @@
 
 No state file has been written to AWS. There is no lock object, no state version, and no backup to restore. This guide is the procedure to use after an approved bootstrap. It has not been executed. The dashboard drill table says the steps were not run.
 
+The same page is public at https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app on Recovery status. On 8 December 2026 at 6:28 PM IST it reported that all 10 allowlisted documentation checks passed, showed no file contents, and left the three drill steps on "not run". The repository is https://github.com/sricharanreddy5414/environment-control. A documentation pass does not mean a bucket exists.
+
 `RECOVERY_PLAN.md` records the same design. Use this guide when you need the operator order.
 
 ## What you can show today, with no AWS account

@@ -10,6 +10,8 @@ This repository is a complete local design for running the same platform in deve
 
 Nothing in the repository has been applied. Account IDs are placeholders. Cost, health, and deployment figures are simulated. The tests reported below were executed on this workspace on 8 December 2026. They did not call AWS.
 
+The repository is public at https://github.com/sricharanreddy5414/environment-control. The dashboard is public at https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app. The public pages use the simulated model. They are not live AWS monitoring, and the project is not a production deployment. The explanation video, the internship experience video, and the Unified Mentor portal submission were still pending when this report was prepared.
+
 ## Problem statement
 
 A single Terraform root shared across environments makes state, approval, and cost hard to separate. Production then changes on the same path as development, and a public bucket or an open security group can ship because nothing checks the plan. A multi-account layout avoids that only if the accounts, the state, the identity, and the policy gate are designed before anyone creates a resource.
@@ -122,7 +124,9 @@ That exit 1 is the negative demonstration, not a failed test run.
 
 Production apply `needs` the approve job. Concurrency groups do not cancel an in-progress run. Required reviewers for the GitHub environments are not in the workflow file. They are configured in GitHub after a repository exists. `scripts/review_workflows.py` checks the file rules locally. On 8 December 2026 it printed `workflow review: approval model holds`.
 
-These workflows have not been executed on GitHub-hosted runners. A local YAML review is not a green GitHub check.
+A local YAML review is not a green GitHub check. On 8 December 2026, after the repository was pushed, three hosted runs of `terraform-validation.yml` completed: https://github.com/sricharanreddy5414/environment-control/actions/runs/48064560798, https://github.com/sricharanreddy5414/environment-control/actions/runs/48064639533, and https://github.com/sricharanreddy5414/environment-control/actions/runs/48065778235. In each run the format, validate, and test job succeeded, and the OPA job succeeded. The Python job failed: `opa` was not on PATH, so `tests/test_policy_gate.py` raised `PolicyGateError`, with 30 passed and 2 failed. Secret scan and workflow review were skipped because pytest failed first. The workflow was then changed to install OPA 1.23.0 in that job. This report does not treat a later run as passed until GitHub says so.
+
+GitHub environments were checked the same day. The environments list was empty. `development`, `staging`, and `production` are not protected yet. Actions variables `AWS_DEPLOY_ROLE_ARN` and `TF_STATE_BUCKET` were unset. Deploy workflows were not dispatched. No apply ran.
 
 ## Streamlit dashboard
 
@@ -162,6 +166,12 @@ The 28-count staging root had a composition test and did not yet assert the `con
 
 The 5:22 PM IST pass earlier the same day, including defects those commands found and the fixes, is the first half of `TEST_REPORT.md`. This report does not replace that record.
 
+A later local polish pass on the same day ran from 6:39 PM to 6:40 PM IST (13:09:02 UTC to 13:10:01 UTC). `terraform fmt -check -recursive terraform` exited 0. `make validate` exited 0 for all 12 roots. `make test-terraform` exited 0 with 29 passed and 0 failed. `opa test policies` reported `PASS: 19/19`. `.venv/bin/pytest -q` reported 32 passed. The secret scan printed `secret scan: no findings`. The workflow review printed `workflow review: approval model holds`. No AWS call was made.
+
+## Dashboard screenshots
+
+This PDF does not include screenshots. The public dashboard was opened in a browser on 8 December 2026 at 6:28 PM IST, and that check is written in `GITHUB_PUBLICATION_REPORT.md`. No performance measurement was taken.
+
 Not run: `terraform apply`, `terraform plan` against AWS, Organizations, Cost Explorer, GitHub-hosted workflow runs, and a third-party image scanner.
 
 ## Recovery strategy
@@ -176,10 +186,12 @@ Simulated: dashboard cost, health, deployment history, promotion samples, and th
 
 Requires a future approved AWS deployment, which this project does not perform: bootstrap apply, real account IDs, real emails, GitHub environment reviewers, the state bucket, workload apply, budget notifications, and cost-allocation tag activation.
 
-Reasonable later work, still not done: a measured recovery drill, CloudTrail if approved, cross-region state replication if the cost is accepted, and a hosted run of the validation workflow after a GitHub repository exists.
+Reasonable later work, still not done: a measured recovery drill, CloudTrail if approved, cross-region state replication if the cost is accepted, required reviewers on the GitHub environments, and a hosted validation run that passes after OPA is installed for pytest. The repository itself now exists.
+
+Remaining submission work: record `DEMO_SCRIPT.md` and `INTERNSHIP_EXPERIENCE_SCRIPT.md`, then submit the portal yourself. This report does not complete that submission.
 
 ## Conclusion
 
 The repository is ready for a reviewer to clone and run locally. The design separates environments, locks state, keeps production on a manual path, and rejects the unsafe plans the policies name. The 8 December 2026 commands recorded in `TEST_REPORT.md` are the evidence for that statement.
 
-It is not a completed multi-account deployment. No resource was created, no workflow ran on GitHub, and no Unified Mentor portal upload was made by this review. A real apply remains the sequence in `DEPLOYMENT_GUIDE.md`, and it still needs explicit approval.
+It is not a completed multi-account deployment. No resource was created. Hosted validation has run and is recorded above, including the Python failure. No Unified Mentor portal upload was made by this review. A real apply remains the sequence in `DEPLOYMENT_GUIDE.md`, and it still needs explicit approval.

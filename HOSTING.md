@@ -1,6 +1,6 @@
 # Hosting
 
-The dashboard is a Streamlit process. It has not been deployed to a public URL. The checks below were run on this machine only.
+The dashboard is a Streamlit process. The public copy is https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app, deployed from https://github.com/sricharanreddy5414/environment-control, branch `main`, main file `dashboard/app.py`. It was opened without a sign-in on 8 December 2026 at 6:28 PM IST. Costs, health, and deployment history on that site are simulated. No AWS resource was created for the deployment, and the app does not call AWS. The local checks later in this file were run on this machine only.
 
 ## Why the Grok Build publish failed
 
@@ -22,20 +22,18 @@ Do not set `UM_COST_EXPLORER`, `UM_CE_ACCESS_KEY_ID`, `UM_CE_SECRET_ACCESS_KEY`,
 
 ## Streamlit Community Cloud
 
-Community Cloud deploys only from GitHub. The private Origin repository is not a GitHub remote. Create the GitHub repository yourself and sign in at GitHub in the browser. Do not paste a password or token into chat, and do not put AWS keys in Streamlit secrets.
+Community Cloud deploys from GitHub. The published repository is https://github.com/sricharanreddy5414/environment-control. Do not paste a password or token into chat, and do not put AWS keys in Streamlit secrets.
 
-1. Open [share.streamlit.io](https://share.streamlit.io).
-2. Sign in with the GitHub account that owns the published repository.
-3. Choose **Create app**.
-4. Choose the published `environment-control` repository. If it is not listed, the GitHub copy does not exist yet or this GitHub user cannot see it.
-5. Select branch `main`.
-6. Set the main file path to `dashboard/app.py`.
-7. Open **Advanced settings** and select Python 3.12 if that choice is offered. Community Cloud’s default is 3.12.
-8. Leave Secrets empty. Do not set `UM_COST_EXPLORER`, `AWS_ACCESS_KEY_ID`, or `AWS_SECRET_ACCESS_KEY`.
-9. Deploy the application.
-10. Wait until the build log finishes and the app status is running.
-11. Open the public URL that Community Cloud shows. Do not guess it.
-12. Verify the dashboard with the checklist in `GITHUB_PUBLICATION_REPORT.md`. The banner must say SIMULATED, and the account IDs must say PLACEHOLDER.
+The app is already deployed. To redeploy after a later commit:
+
+1. Open [share.streamlit.io](https://share.streamlit.io) and sign in as `sricharanreddy5414`.
+2. Open the existing app rather than creating a second one.
+3. Keep branch `main` and main file path `dashboard/app.py`.
+4. Keep Advanced settings on Python 3.12 when that choice is offered.
+5. Leave Secrets empty. Do not set `UM_COST_EXPLORER`, `AWS_ACCESS_KEY_ID`, or `AWS_SECRET_ACCESS_KEY`.
+6. Reboot the app so it builds the new commit.
+7. Open https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app only after the status says running.
+8. Confirm the SIMULATED banner and the PLACEHOLDER account IDs. The checklist is in `GITHUB_PUBLICATION_REPORT.md`.
 
 ### If the build or the page fails
 
@@ -46,7 +44,7 @@ Community Cloud deploys only from GitHub. The private Origin repository is not a
 - **WebSocket issues.** The browser must be able to open `/_stcore/stream`. A page of grey placeholders with `/_stcore/health` still returning `ok` means the proxy dropped the upgrade. Community Cloud forwards it. Reboot once. Do not put nginx rules or AWS endpoints in the secrets.
 - **Missing application files.** The main file path is exactly `dashboard/app.py`. Branch is `main`. If Community Cloud says the file is missing, the GitHub branch does not have that commit yet.
 
-No public Streamlit URL has been opened from this project.
+The public URL above was opened on 8 December 2026 at 6:28 PM IST. All 11 pages loaded without a sign-in. That check is recorded in `GITHUB_PUBLICATION_REPORT.md`. A later layout change is not on the public site until Community Cloud rebuilds `main`.
 
 ## Docker
 
@@ -86,4 +84,4 @@ On 8 December 2026 at 5:57 PM IST, a clean copy of the project was made with no 
 - `GET /_stcore/stream` with a WebSocket upgrade returned HTTP 101 Switching Protocols.
 - The HTML shell was served. The SIMULATED pages were not clicked in a browser during this run.
 - Docker is not installed here, so `docker build` was not run.
-- No public URL was requested. This is not a deployment.
+- This local process was not the public site. The public URL was opened later, at 6:28 PM IST, and is recorded above.

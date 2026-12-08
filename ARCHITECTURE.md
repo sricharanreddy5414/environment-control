@@ -1,6 +1,8 @@
 # Architecture
 
-The platform is three independent Terraform roots that share modules. The intended AWS layout is one management account and one account per environment. Those accounts are **not** created by this repository. The IDs below are placeholders so plans and tests have stable values.
+The platform is three independent Terraform roots that share modules. The intended AWS layout is one management account and one account per environment. Those accounts are **not** created by this repository. The IDs below are placeholders so plans and tests have stable values. No VPC, bucket, role, or budget exists in AWS.
+
+The design is published at https://github.com/sricharanreddy5414/environment-control. The operating picture is the simulated dashboard at https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app. The diagram below is the target design, not a map of live accounts.
 
 ```mermaid
 flowchart LR

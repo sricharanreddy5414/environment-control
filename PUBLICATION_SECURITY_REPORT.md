@@ -1,6 +1,8 @@
 # Publication security report
 
-Audit date: 8 December 2026. The dashboard was inspected in a browser after 5:47 PM IST. The application was not published. `terraform apply` and AWS bootstrap were not run. No AWS API call was made.
+Audit date: 8 December 2026. The dashboard was inspected in a browser after 5:47 PM IST, before it was public. `terraform apply` and AWS bootstrap were not run. No AWS API call was made.
+
+Later the same day the public app https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app was opened without a sign-in at 6:28 PM IST. Source: https://github.com/sricharanreddy5414/environment-control. That visit still showed simulated costs, placeholder account IDs, and a recovery page that does not print file contents. Publishing the app did not create AWS resources.
 
 ## Scope
 

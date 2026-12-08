@@ -1,6 +1,13 @@
 # GitHub publication report
 
-Recorded on 8 December 2026. No `terraform apply`, AWS bootstrap, or live Cost Explorer call was made. No public Streamlit URL was opened.
+Recorded on 8 December 2026. No `terraform apply`, AWS bootstrap, or live Cost Explorer call was made.
+
+Publication, verified the same day:
+
+- GitHub: https://github.com/sricharanreddy5414/environment-control
+- Dashboard: https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app
+
+The public dashboard was opened without a sign-in at 6:28 PM IST. Costs, health, and deployment history there are simulated. AWS infrastructure has not been deployed. The videos and the Unified Mentor portal submission remain pending.
 
 ## 1. Repository audit
 

@@ -54,15 +54,25 @@ On 8 December 2026 the local suite was run again. From 5:35 PM to 5:36 PM IST: f
 
 Staging was missing the acknowledgement refusal test. That test was added. All 12 roots were tested again and finished at 5:38 PM IST with 29 passed and 0 failed. `SUBMISSION_REPORT.md`, `DEMO_SCRIPT.md`, `COST_GOVERNANCE.md`, `RECOVERY_GUIDE.md`, and `FINAL_SUBMISSION_CHECKLIST.md` record that review. The PDF is `docs/Multi-Environment-IaC-Platform-Report.pdf`.
 
-No GitHub repository was published for the internship submission. The dashboard was not published. No demo video was recorded. Nothing was submitted to the Unified Mentor portal.
+At 5:38 PM IST no GitHub repository had been published, the dashboard was not public, no demo video had been recorded, and nothing had been submitted to the Unified Mentor portal.
 
 ### Public-readiness audit
 
-The dashboard no longer calls AWS. The recovery page checks ten allowlisted documents and does not show file contents. Pytest after that change: 32 passed. Secret scan: no findings. A browser pass of all eleven pages found the SIMULATED and PLACEHOLDER labels. Details are in `PUBLICATION_SECURITY_REPORT.md`. The app was not published.
+The dashboard no longer calls AWS. The recovery page checks ten allowlisted documents and does not show file contents. Pytest after that change: 32 passed. Secret scan: no findings. A browser pass of all eleven pages found the SIMULATED and PLACEHOLDER labels. Details are in `PUBLICATION_SECURITY_REPORT.md`. The app was not public at the time of that audit.
 
 ### Hosting
 
-Vercel cannot run this Streamlit process. `HOSTING.md` is the deployment path: Streamlit Community Cloud, or the Dockerfile. A clean local copy on 8 December 2026 at 5:57 PM IST returned HTTP 200 `ok` from `/_stcore/health` and HTTP 101 from `/_stcore/stream`. No public site was tested. The image was not built, because Docker is not available here.
+Vercel cannot run this Streamlit process. `HOSTING.md` is the deployment path: Streamlit Community Cloud, or the Dockerfile. A clean local copy on 8 December 2026 at 5:57 PM IST returned HTTP 200 `ok` from `/_stcore/health` and HTTP 101 from `/_stcore/stream`. No public site had been tested at that time. The image was not built, because Docker is not available here.
+
+## Publication, later on 8 December 2026
+
+GitHub `main` is https://github.com/sricharanreddy5414/environment-control. The public dashboard is https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app. It was opened without a sign-in at 6:28 PM IST. The figures are simulated. No AWS resource was created.
+
+Three hosted runs of Terraform validation completed. The format, validate, and test job succeeded, and the OPA job succeeded. The Python job failed because `opa` was not on that job's PATH: 30 passed, 2 failed. That is a hosted result, not a local one. The workflow file was then changed to install OPA 1.23.0 before pytest. A later hosted run is not a pass until GitHub reports it.
+
+GitHub environments `development`, `staging`, and `production` are not configured. Actions variables `AWS_DEPLOY_ROLE_ARN` and `TF_STATE_BUCKET` are unset. Deploy workflows were not dispatched.
+
+The project explanation video, the internship experience video, and the Unified Mentor portal submission are still pending.
 
 ## Remaining, on purpose
 

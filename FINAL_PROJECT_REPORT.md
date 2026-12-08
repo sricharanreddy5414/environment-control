@@ -36,7 +36,9 @@ The full command list and the defects those commands exposed are in `TEST_REPORT
 
 ## What was not done
 
-No AWS account, bucket, VPC, role, budget, or log group was created. No Cost Explorer request was sent. No GitHub Actions run was observed on a hosted runner. Costs in the dashboard are a planning model, documented in `COST_ESTIMATION.md`, not a bill.
+No AWS account, bucket, VPC, role, budget, or log group was created. No Cost Explorer request was sent. Costs in the dashboard are a planning model, documented in `COST_ESTIMATION.md`, not a bill.
+
+At the 5:22 PM IST review, no GitHub Actions run had been observed. Later on 8 December 2026 the validation workflow did run on GitHub. Terraform and OPA jobs succeeded. The Python job failed because OPA was missing from that job. See `TEST_REPORT.md`. Those hosted runs did not apply infrastructure.
 
 ## Submission review
 

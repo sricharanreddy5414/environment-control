@@ -77,8 +77,42 @@ def _css() -> None:
         div[data-testid="stMetric"] {
           background: #121a2b;
           border: 1px solid #243049;
-          padding: 12px 14px;
+          padding: 12px 14px 14px 14px;
           border-radius: 12px;
+          height: 100%;
+          min-height: 108px;
+        }
+        div[data-testid="stMetric"] label,
+        div[data-testid="stMetric"] [data-testid="stMetricLabel"],
+        div[data-testid="stMetric"] [data-testid="stMetricValue"],
+        div[data-testid="stMetric"] [data-testid="stMetricDelta"],
+        div[data-testid="stMetric"] [data-testid="stMarkdownContainer"],
+        div[data-testid="stMetric"] [data-testid="stMarkdownContainer"] *,
+        div[data-testid="stMetric"] p,
+        div[data-testid="stMetric"] span {
+          white-space: normal !important;
+          text-wrap: wrap !important;
+          overflow: visible !important;
+          text-overflow: unset !important;
+          height: auto !important;
+          max-height: none !important;
+          line-height: 1.3 !important;
+          overflow-wrap: anywhere;
+          min-width: 0 !important;
+        }
+        div[data-testid="stMetricValue"] {
+          font-size: 1.35rem !important;
+        }
+        div[data-testid="stHeading"] h1,
+        div[data-testid="stHeading"] h2,
+        div[data-testid="stHeading"] h3 {
+          overflow-wrap: anywhere;
+          line-height: 1.25;
+        }
+        section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
+        section[data-testid="stSidebar"] label p {
+          white-space: normal !important;
+          overflow-wrap: anywhere;
         }
         .banner {
           background: #3a2a12;
@@ -87,15 +121,30 @@ def _css() -> None:
           padding: 10px 14px;
           border-radius: 10px;
           margin-bottom: 14px;
+          overflow-wrap: anywhere;
+          line-height: 1.45;
         }
         .banner strong { color: #f5c16c; }
-        .live-banner {
-          background: #143026;
-          color: #d7f5e8;
-          border: 1px solid #2f8a62;
-          padding: 10px 14px;
-          border-radius: 10px;
-          margin-bottom: 14px;
+        @media (max-width: 1100px) {
+          div[data-testid="stHorizontalBlock"] {
+            flex-wrap: wrap !important;
+            gap: 0.75rem !important;
+          }
+          div[data-testid="stColumn"] {
+            flex: 1 1 240px !important;
+            width: calc(50% - 0.75rem) !important;
+            min-width: 220px !important;
+          }
+        }
+        @media (max-width: 640px) {
+          div[data-testid="stColumn"] {
+            flex: 1 1 100% !important;
+            width: 100% !important;
+            min-width: 100% !important;
+          }
+          div[data-testid="stMetricValue"] {
+            font-size: 1.2rem !important;
+          }
         }
         </style>
         """,
@@ -130,7 +179,7 @@ def _spend_chart(names: list[str], values: list[float], title: str) -> None:
         marker_color=[COLORS["dev"], COLORS["staging"], COLORS["prod"]],
         text=[f"${value:.2f} SIMULATED" for value in values],
         textposition="outside",
-        textfont={"color": "#f5c16c", "size": 14},
+        textfont={"color": "#f5c16c", "size": 12},
         cliponaxis=False,
     ))
     fig.update_yaxes(range=[0, peak * 1.45], title_text="USD (SIMULATED)")
@@ -144,15 +193,25 @@ def _spend_chart(names: list[str], values: list[float], title: str) -> None:
 
 def _style(fig: go.Figure, title: str) -> go.Figure:
     fig.update_layout(
-        title=title,
+        title={"text": title, "x": 0, "xanchor": "left", "font": {"size": 16}, "automargin": True},
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="#121a2b",
-        font={"color": "#e7eefc"},
-        margin={"l": 40, "r": 16, "t": 56, "b": 40},
-        legend={"bgcolor": "rgba(0,0,0,0)"},
+        font={"color": "#e7eefc", "size": 13},
+        margin={"l": 56, "r": 20, "t": 72, "b": 72},
+        legend={
+            "orientation": "h",
+            "yanchor": "top",
+            "y": -0.22,
+            "x": 0,
+            "xanchor": "left",
+            "font": {"size": 12, "color": "#e7eefc"},
+            "bgcolor": "rgba(0,0,0,0)",
+        },
+        height=440,
+        autosize=True,
     )
-    fig.update_xaxes(gridcolor="#243049")
-    fig.update_yaxes(gridcolor="#243049")
+    fig.update_xaxes(gridcolor="#243049", automargin=True)
+    fig.update_yaxes(gridcolor="#243049", automargin=True)
     return fig
 
 
@@ -167,11 +226,16 @@ def _overview(costs: dict) -> None:
     summary = fleet_summary(ENVIRONMENTS)
     month = costs["month_to_date"]
     spend = round(sum(item["total"] for item in month.values()), 2)
-    left, middle, right, far = st.columns(4)
-    left.metric("Environments", summary["total"])
-    middle.metric("SIMULATED healthy", summary["healthy"])
-    right.metric("SIMULATED attention", summary["attention"])
-    far.metric("SIMULATED December month-to-date", f"${spend:.2f}")
+    top_left, top_right = st.columns(2)
+    bottom_left, bottom_right = st.columns(2)
+    top_left.metric("Environments", summary["total"])
+    top_right.metric("SIMULATED healthy", summary["healthy"])
+    bottom_left.metric("SIMULATED attention", summary["attention"])
+    bottom_right.metric(
+        "SIMULATED December month-to-date",
+        f"${spend:.2f}",
+        help="Sample through 8 December 2026. Not an AWS bill.",
+    )
     st.caption("Data source: SIMULATED. Account IDs below are PLACEHOLDER. As of the sample date in the cost model.")
 
     names = [ENVIRONMENTS[key]["title"] for key in ("dev", "staging", "prod")]
@@ -203,12 +267,13 @@ def _environment(key: str, costs: dict) -> None:
     st.title(env["title"])
     st.write(env["health_detail"])
     st.caption("Health and budget use are SIMULATED. The account ID is a PLACEHOLDER.")
-    one, two, three, four = st.columns(4)
-    one.metric("Health", f"SIMULATED · {env['health']}")
-    two.metric("VPC", env["vpc_cidr"])
-    three.metric("Encryption", env["encryption"])
+    top_left, top_right = st.columns(2)
+    bottom_left, bottom_right = st.columns(2)
+    top_left.metric("Health", f"SIMULATED · {env['health']}")
+    top_right.metric("VPC", env["vpc_cidr"])
+    bottom_left.metric("Encryption", env["encryption"])
     variance = budget_variance(costs["month_to_date"][key]["total"], env["budget_usd"])
-    four.metric("SIMULATED budget used", f"{variance['percent_used']}%", delta=f"${variance['remaining']:.2f} left")
+    bottom_right.metric("SIMULATED budget used", f"{variance['percent_used']}%", delta=f"${variance['remaining']:.2f} left")
     _table(pd.DataFrame([
             {"Setting": "Account ID", "Value": f"PLACEHOLDER {env['account_id']}"},
             {"Setting": "Region", "Value": env["region"]},
@@ -330,6 +395,9 @@ def _policies() -> None:
         values=[passed, failed],
         marker={"colors": ["#3dd68c", "#ff6b6b"]},
         hole=0.55,
+        textinfo="label+value",
+        textposition="inside",
+        insidetextorientation="horizontal",
     ))
     st.plotly_chart(
         _style(fig, "SIMULATED policy scenarios"),
@@ -370,13 +438,13 @@ def _cost_breakdown(costs: dict) -> None:
         values=amounts,
         marker={"colors": [COLORS[key] for key in shares]},
         hole=0.45,
-        texttemplate="%{label}<br>$%{value:.2f} SIMULATED",
-        textinfo="text",
-        textposition="outside",
+        textinfo="percent",
+        textposition="inside",
+        insidetextorientation="horizontal",
+        hovertemplate="%{label}<br>$%{value:.2f} SIMULATED<extra></extra>",
         sort=False,
     ))
     styled = _style(fig, "SIMULATED share of month-to-date spend (USD)")
-    styled.update_layout(margin={"l": 90, "r": 90, "t": 70, "b": 80})
     st.plotly_chart(
         styled,
         width="stretch",
@@ -414,6 +482,7 @@ def _monthly(costs: dict) -> None:
         })
     _table(pd.DataFrame(rows))
     fig = go.Figure()
+    positions = {"dev": "bottom center", "staging": "middle right", "prod": "top center"}
     for key in ("dev", "staging", "prod"):
         series = [row["environments"][key] for row in history]
         fig.add_scatter(
@@ -422,7 +491,7 @@ def _monthly(costs: dict) -> None:
             y=series,
             mode="lines+markers+text",
             text=[f"${value:.2f}" for value in series],
-            textposition="top center",
+            textposition=positions[key],
             textfont={"color": COLORS[key], "size": 11},
             line={"color": COLORS[key]},
             cliponaxis=False,

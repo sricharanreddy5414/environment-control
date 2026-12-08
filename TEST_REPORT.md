@@ -110,3 +110,35 @@ Staging did not yet assert the `confirm_apply` refusal that dev and production a
 | accounts/cross-account | 1 passed |
 
 29 passed, 0 failed. `terraform validate` was not repeated after that test-only edit. The configuration files did not change.
+
+## Hosted GitHub Actions, 8 December 2026
+
+These are hosted results, separate from the local commands above. They do not mean infrastructure was applied.
+
+Three push runs of `Terraform validation` completed on `sricharanreddy5414/environment-control`:
+
+| Run | Format, validate, and test | OPA tests and plan gate | Python tests |
+| --- | --- | --- | --- |
+| [48064560798](https://github.com/sricharanreddy5414/environment-control/actions/runs/48064560798) | success | success | failure |
+| [48064639533](https://github.com/sricharanreddy5414/environment-control/actions/runs/48064639533) | success | success | failure |
+| [48065778235](https://github.com/sricharanreddy5414/environment-control/actions/runs/48065778235) | success | success | failure |
+
+The Python log for run 48064560798 and run 48065778235 says `PolicyGateError: opa is not on PATH`, then `2 failed, 30 passed`. The failed tests are `test_compliant_fixture_has_no_denials` and `test_public_ssh_fixture_is_denied`. Secret scan and workflow review did not run in those jobs because pytest stopped the job. The workflow file was changed afterward to install OPA 1.23.0 before pytest. This report does not mark that later hosted run as passed.
+
+The repository environments list was empty. Actions variables `AWS_DEPLOY_ROLE_ARN` and `TF_STATE_BUCKET` were unset. No deploy workflow was dispatched.
+
+## Polish pass, 8 December 2026, 6:39 PM to 6:40 PM IST
+
+Local commands only. Started 13:09:02 UTC and finished 13:10:01 UTC. No AWS API was called. `terraform apply` was not run.
+
+| Command | Result |
+| --- | --- |
+| `terraform fmt -check -recursive terraform` | Exit 0, no diff |
+| `make validate` | Exit 0. All 12 roots printed `Success! The configuration is valid.` |
+| `make test-terraform` | Exit 0. 29 passed, 0 failed. Same per-root counts as the 5:38 PM table |
+| `opa test policies` | `PASS: 19/19` |
+| `.venv/bin/pytest -q` | 32 passed |
+| `scripts/secret_scan.py` | `secret scan: no findings` |
+| `scripts/review_workflows.py` | `workflow review: approval model holds` |
+
+Dashboard tests are inside that pytest run. They open every sidebar page in Streamlit's test runner. That is not a browser session and not a hosted Actions result.
