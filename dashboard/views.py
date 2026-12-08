@@ -136,6 +136,10 @@ def _costs() -> dict:
     return snapshot
 
 
+def _table(frame: pd.DataFrame) -> None:
+    st.dataframe(frame, width="stretch", height="content", hide_index=True)
+
+
 def _style(fig: go.Figure, title: str) -> go.Figure:
     fig.update_layout(
         title=title,
@@ -184,16 +188,12 @@ def _overview(costs: dict) -> None:
         alt="Bar chart of simulated December spend for development, staging, and production",
     )
     st.subheader("Designed account map")
-    st.dataframe(
-        pd.DataFrame([
-            {"Account": "Management", "Placeholder ID": "111111111111", "Role": "State bootstrap and organization design"},
-            {"Account": "Development", "Placeholder ID": "222222222222", "Role": "Dev workload stack"},
-            {"Account": "Staging", "Placeholder ID": "333333333333", "Role": "Staging workload stack"},
-            {"Account": "Production", "Placeholder ID": "444444444444", "Role": "Production workload stack"},
-        ]),
-        width="stretch",
-        hide_index=True,
-    )
+    _table(pd.DataFrame([
+        {"Account": "Management", "Placeholder ID": "111111111111", "Role": "State bootstrap and organization design"},
+        {"Account": "Development", "Placeholder ID": "222222222222", "Role": "Dev workload stack"},
+        {"Account": "Staging", "Placeholder ID": "333333333333", "Role": "Staging workload stack"},
+        {"Account": "Production", "Placeholder ID": "444444444444", "Role": "Production workload stack"},
+    ]))
     avoided = nat_monthly_estimate()
     st.info(
         f"NAT Gateways are off in every environment. A single gateway is a planning estimate of "
@@ -212,8 +212,7 @@ def _environment(key: str, costs: dict) -> None:
     three.metric("Encryption", env["encryption"])
     variance = budget_variance(costs["month_to_date"][key]["total"], env["budget_usd"])
     four.metric("Budget used", f"{variance['percent_used']}%", delta=f"${variance['remaining']:.2f} left")
-    st.dataframe(
-        pd.DataFrame([
+    _table(pd.DataFrame([
             {"Setting": "Placeholder account", "Value": env["account_id"]},
             {"Setting": "Region", "Value": env["region"]},
             {"Setting": "State key", "Value": env["state_key"]},
@@ -226,10 +225,7 @@ def _environment(key: str, costs: dict) -> None:
             {"Setting": "Cost center", "Value": env["cost_center"]},
             {"Setting": "GitHub environment", "Value": env["github_environment"]},
             {"Setting": "Data classification", "Value": env["data_classification"]},
-        ]),
-        width="stretch",
-        hide_index=True,
-    )
+    ]))
     st.subheader("Resources in the Terraform design")
     st.caption("This inventory is the module composition. It is not a list of resources that exist in AWS.")
     for item in designed_resources(key):
@@ -246,7 +242,7 @@ def _history() -> None:
     if frame.empty:
         st.info("No simulated deployments are recorded.")
         return
-    st.dataframe(frame, width="stretch", hide_index=True)
+    _table(frame)
     counts = frame.groupby(["environment", "result"]).size().reset_index(name="count")
     fig = go.Figure()
     for result in sorted(counts["result"].unique()):
@@ -291,7 +287,7 @@ def _pipeline() -> None:
             "Missing gates": ", ".join(blockers) if blockers else "none",
         })
     st.subheader("Simulated gate evaluation")
-    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+    _table(pd.DataFrame(rows))
 
 
 def _approvals() -> None:
@@ -301,10 +297,14 @@ def _approvals() -> None:
         "Production cannot deploy from a push. A person must dispatch the workflow, type "
         "`deploy-production`, and pass the required reviewers on the production GitHub environment."
     )
-    frame = pd.DataFrame(cost_snapshot()["approval_gates"])
-    frame["automatic"] = frame["automatic"].map({True: "yes", False: "no"})
-    frame["can_apply"] = frame["can_apply"].map({True: "workflow can apply after approval", False: "workflow cannot apply"})
-    st.dataframe(frame, width="stretch", hide_index=True)
+    for gate in cost_snapshot()["approval_gates"]:
+        st.subheader(gate["change"])
+        st.write(gate["mechanism"])
+        st.caption(
+            f"Scope: {gate['scope']}. "
+            f"{'Runs automatically.' if gate['automatic'] else 'Starts only when someone asks for it.'} "
+            f"{'The workflow can apply after its gate.' if gate['can_apply'] else 'This path does not apply infrastructure.'}"
+        )
     st.subheader("Still requires your explicit approval")
     st.write(
         "- `terraform apply` in any account\n"
@@ -323,7 +323,7 @@ def _policies() -> None:
         "dangerous security group rules, unapproved NAT gateways, and weak production settings. "
         "The table below is a simulated reading of those rules, separate from a fresh `opa test` run."
     )
-    st.dataframe(pd.DataFrame(POLICY_SCENARIOS), width="stretch", hide_index=True)
+    _table(pd.DataFrame(POLICY_SCENARIOS))
     passed = sum(1 for row in POLICY_SCENARIOS if row["result"] == "pass")
     failed = sum(1 for row in POLICY_SCENARIOS if row["result"] == "fail")
     fig = go.Figure(go.Pie(
@@ -364,7 +364,7 @@ def _cost_breakdown(costs: dict) -> None:
     if frame.empty:
         st.info("No cost rows are available.")
         return
-    st.dataframe(frame, width="stretch", hide_index=True)
+    _table(frame)
     totals = {key: payload["total"] for key, payload in month.items()}
     shares = environment_share(totals)
     fig = go.Figure(go.Pie(
@@ -384,7 +384,7 @@ def _cost_breakdown(costs: dict) -> None:
         variance = budget_variance(payload["total"], ENVIRONMENTS[key]["budget_usd"])
         variance_rows.append({"Environment": key, **variance})
     st.subheader("Against the monthly ceiling")
-    st.dataframe(pd.DataFrame(variance_rows), width="stretch", hide_index=True)
+    _table(pd.DataFrame(variance_rows))
 
 
 def _monthly(costs: dict) -> None:
@@ -419,7 +419,7 @@ def _monthly(costs: dict) -> None:
         marker_color="#8eb6ff",
     ))
     st.plotly_chart(
-        _style(total, "Combined monthly total"),
+        _style(total, "Combined monthly spend"),
         width="stretch",
         theme=None,
         alt="Bar chart of combined monthly simulated spend",
@@ -444,20 +444,16 @@ def _recovery() -> None:
     else:
         frame = pd.DataFrame(checks)
         frame["passed"] = frame["passed"].map({True: "pass", False: "fail"})
-        st.dataframe(frame, width="stretch", hide_index=True)
+        _table(frame)
         failed = [row for row in checks if not row["passed"]]
         if failed:
             st.error(f"{len(failed)} design check(s) failed.")
         else:
             st.success(f"All {len(checks)} repository design checks passed.")
     st.subheader("Simulated recovery drill")
-    st.dataframe(
-        pd.DataFrame([
-            {"Step": "Identify the state key", "Result": "not run", "Note": "Keys are env/dev, env/staging, and env/prod."},
-            {"Step": "Read the lock object", "Result": "not run", "Note": "A stuck lock is <key>.tflock. No lock exists because nothing has been applied."},
-            {"Step": "Restore a previous state version", "Result": "not run", "Note": "Versioning is in the S3 module. No version has been written."},
-        ]),
-        width="stretch",
-        hide_index=True,
-    )
+    _table(pd.DataFrame([
+        {"Step": "Identify the state key", "Result": "not run", "Note": "Keys are env/dev, env/staging, and env/prod."},
+        {"Step": "Read the lock object", "Result": "not run", "Note": "A stuck lock is <key>.tflock. No lock exists because nothing has been applied."},
+        {"Step": "Restore a previous state version", "Result": "not run", "Note": "Versioning is in the S3 module. No version has been written."},
+    ]))
     st.caption("RPO target in the design is the last successful state write. RTO target is a re-apply from that state. Neither has been measured.")
