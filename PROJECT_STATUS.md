@@ -60,6 +60,10 @@ No GitHub repository was published for the internship submission. The dashboard 
 
 The dashboard no longer calls AWS. The recovery page checks ten allowlisted documents and does not show file contents. Pytest after that change: 32 passed. Secret scan: no findings. A browser pass of all eleven pages found the SIMULATED and PLACEHOLDER labels. Details are in `PUBLICATION_SECURITY_REPORT.md`. The app was not published.
 
+### Hosting
+
+Vercel cannot run this Streamlit process. `HOSTING.md` is the deployment path: Streamlit Community Cloud, or the Dockerfile. A clean local copy on 8 December 2026 at 5:57 PM IST returned HTTP 200 `ok` from `/_stcore/health` and HTTP 101 from `/_stcore/stream`. No public site was tested. The image was not built, because Docker is not available here.
+
 ## Remaining, on purpose
 
 - Approving and running bootstrap

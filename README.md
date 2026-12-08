@@ -30,7 +30,9 @@ python3 -m venv .venv
 .venv/bin/python -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8741
 ```
 
-Open the local URL Streamlit prints. The sidebar moves through the eleven review sections. Every figure is simulated unless `UM_COST_EXPLORER=live` is set, and that switch is off by default because Cost Explorer is a paid API.
+Open the local URL Streamlit prints. The sidebar moves through the eleven review sections. Every cost, health, and deployment figure is SIMULATED, and account IDs are PLACEHOLDER. The dashboard does not call AWS.
+
+Hosting is documented in `HOSTING.md`. The Grok Build publisher runs this repository as a Vercel Python function, which cannot start Streamlit. Do not point that publisher at this app.
 
 ## Run the checks
 

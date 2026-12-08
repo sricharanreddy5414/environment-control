@@ -1,6 +1,7 @@
 [server]
-address = "127.0.0.1"
-port = 8741
+# Do not pin address or port here. A hosted process must be reachable beyond
+# localhost, and the host chooses the port. Local runs pass
+# --server.address 127.0.0.1 --server.port 8741, which override this file.
 headless = true
 
 [browser]
