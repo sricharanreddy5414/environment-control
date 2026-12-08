@@ -2,7 +2,17 @@
 
 `DEMO_SCRIPT.md` is the timed 5–7 minute talk, with the words to say and the commands to run. This file is the same path in checklist form.
 
-Use this order in a review. Everything here is local. Do not log in to AWS and do not dispatch a deploy workflow against a real account.
+## Public review
+
+The dashboard is a demonstration. It is safe to look at without AWS credentials. It does not call AWS, even if `UM_COST_EXPLORER`, `AWS_ACCESS_KEY_ID`, or `AWS_SECRET_ACCESS_KEY` are present in the environment.
+
+**SIMULATED** means the cost, health, deployment history, promotion state, policy scenario counts, and recovery drill were not read from AWS or from GitHub Actions. **PLACEHOLDER** means the account IDs `111111111111`, `222222222222`, `333333333333`, and `444444444444` are not real accounts.
+
+The Recovery page checks only these documents, and it does not show their contents: `README.md`, `ARCHITECTURE.md`, `SECURITY.md`, `COST_GOVERNANCE.md`, `COST_ESTIMATION.md`, `DEPLOYMENT_GUIDE.md`, `RECOVERY_GUIDE.md`, `RECOVERY_PLAN.md`, `CHANGE_MANAGEMENT.md`, and `DEMO_GUIDE.md`. It does not open `.env` files, Terraform state, `terraform.tfvars`, private keys, or paths outside the project.
+
+Do not treat a green documentation check, a "succeeded" deployment row, or a dollar figure as evidence that infrastructure was created. No account, bucket, VPC, or budget has been applied.
+
+Use this order in a local review. Do not log in to AWS and do not dispatch a deploy workflow against a real account.
 
 ## 1. Show the safety switches
 
@@ -44,13 +54,13 @@ The recorded results are in `TEST_REPORT.md`. If a command fails, use that outpu
 
 Visit, in order:
 
-1. Executive overview. The banner says SIMULATED. Account IDs are placeholders. The NAT callout is a planning estimate.
-2. Production. Encryption is `aws:kms`, NAT is disabled, the state key is `env/prod/terraform.tfstate`.
-3. Promotion pipeline. Production is blocked.
+1. Executive overview. The banner says SIMULATED and PLACEHOLDER. Each environment bar is labelled with a dollar amount, and the same amounts are in the table under the chart. The NAT callout is a SIMULATED planning estimate.
+2. Production. The health value starts with SIMULATED. The account ID starts with PLACEHOLDER. Encryption is `aws:kms`, NAT is disabled, and the state key is `env/prod/terraform.tfstate`.
+3. Promotion pipeline. The production state is SIMULATED · blocked.
 4. Approval gates. Production needs the phrase `deploy-production`.
-5. OPA policy results. The scenario table is simulated. If `artifacts/last-verification.json` exists, the bottom of the page is the recorded local OPA run.
-6. Cost breakdown and monthly charts. December is month-to-date in the sample.
-7. Recovery status. The design checks read the repository. The drill table says the steps were not run.
+5. OPA policy results. The scenario table is SIMULATED. The verification summary shows only an exit code, a pass flag, a timestamp, and a fixed note.
+6. Cost breakdown and monthly charts. Titles say SIMULATED. December is month-to-date in the sample. The monthly table lists development, staging, and production on every row.
+7. Recovery status. The table names the allowlisted documents. The drill table says the steps were not run.
 
 ## 4. Show CI without pretending it ran in GitHub
 

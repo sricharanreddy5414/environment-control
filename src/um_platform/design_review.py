@@ -8,6 +8,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from um_platform.safe_files import TERRAFORM_REVIEW_ALLOWLIST, read_text
+
 ENV_KEYS = {
     "dev": "env/dev/terraform.tfstate",
     "staging": "env/staging/terraform.tfstate",
@@ -23,10 +25,7 @@ def review_repository(root: Path | None = None) -> list[dict[str, str | bool]]:
     base = root or Path(__file__).resolve().parents[2]
 
     def _read(relative: str) -> str:
-        path = base / relative
-        if not path.is_file():
-            raise FileNotFoundError(relative)
-        return path.read_text(encoding="utf-8")
+        return read_text(base, relative, TERRAFORM_REVIEW_ALLOWLIST)
 
     checks: list[dict[str, str | bool]] = []
 
@@ -36,8 +35,8 @@ def review_repository(root: Path | None = None) -> list[dict[str, str | bool]]:
     for env, key in ENV_KEYS.items():
         try:
             backend = _read(f"terraform/environments/{env}/backend.tf")
-        except FileNotFoundError as exc:
-            add(f"{env} backend", False, str(exc))
+        except (FileNotFoundError, PermissionError, OSError):
+            add(f"{env} backend", False, "unreadable")
             continue
         add(
             f"{env} state key",
@@ -57,7 +56,11 @@ def review_repository(root: Path | None = None) -> list[dict[str, str | bool]]:
             ("monthly_budget_usd", "200"),
         ],
     }.items():
-        text = _read(f"terraform/environments/{env}/terraform.tfvars")
+        try:
+            text = _read(f"terraform/environments/{env}/terraform.tfvars")
+        except (FileNotFoundError, PermissionError, OSError):
+            add(f"{env} tfvars", False, "unreadable")
+            continue
         missing = [name for name, value in expected if not _assigned(text, name, value)]
         add(f"{env} tfvars", not missing, "matches cost and security defaults" if not missing else ", ".join(missing))
 

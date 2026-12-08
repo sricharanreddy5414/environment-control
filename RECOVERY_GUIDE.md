@@ -11,7 +11,7 @@ No state file has been written to AWS. There is no lock object, no state version
 3. A passing row means the file still matches the design. It does not mean a bucket exists.
 4. The drill table stays on "not run" until someone actually lists a lock or a state version.
 
-`review_repository()` in `src/um_platform/design_review.py` is that file review.
+The public recovery page runs `review_documentation()` and only opens the documentation allowlist in `src/um_platform/safe_files.py`. It does not show file contents. `review_repository()` remains a local test of the Terraform files and is not called by the dashboard.
 
 ## Targets, once a bucket exists
 

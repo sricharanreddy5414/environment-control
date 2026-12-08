@@ -63,6 +63,6 @@ Account IDs, bucket suffixes, the GitHub organization, and `platform-alerts@exam
 
 ## Documents
 
-`ARCHITECTURE.md`, `SECURITY.md`, `COST_GOVERNANCE.md`, `COST_ESTIMATION.md`, `DEPLOYMENT_GUIDE.md`, `RECOVERY_GUIDE.md`, `RECOVERY_PLAN.md`, `CHANGE_MANAGEMENT.md`, `DEMO_GUIDE.md`, `DEMO_SCRIPT.md`, `TEST_REPORT.md`, `SUBMISSION_REPORT.md`, `docs/Multi-Environment-IaC-Platform-Report.pdf`, `FINAL_PROJECT_REPORT.md`, `FINAL_SUBMISSION_CHECKLIST.md`, `REQUIREMENTS_TRACEABILITY.md`, and `PROJECT_STATUS.md`.
+`ARCHITECTURE.md`, `SECURITY.md`, `COST_GOVERNANCE.md`, `COST_ESTIMATION.md`, `DEPLOYMENT_GUIDE.md`, `RECOVERY_GUIDE.md`, `RECOVERY_PLAN.md`, `CHANGE_MANAGEMENT.md`, `DEMO_GUIDE.md`, `DEMO_SCRIPT.md`, `TEST_REPORT.md`, `SUBMISSION_REPORT.md`, `docs/Multi-Environment-IaC-Platform-Report.pdf`, `FINAL_PROJECT_REPORT.md`, `FINAL_SUBMISSION_CHECKLIST.md`, `PUBLICATION_SECURITY_REPORT.md`, `REQUIREMENTS_TRACEABILITY.md`, and `PROJECT_STATUS.md`.
 
 `SUBMISSION_REPORT.md` is the print source for the PDF. Account IDs in every document are placeholders. Cost, health, and deployment figures are simulated unless a sentence says they came from a local file review.

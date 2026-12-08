@@ -128,7 +128,7 @@ These workflows have not been executed on GitHub-hosted runners. A local YAML re
 
 `dashboard/app.py` has eleven sections: executive overview, development, staging, production, deployment history, promotion pipeline, approval gates, OPA policy results, cost breakdown, monthly charts, and recovery status. Charts use Plotly.
 
-Every sample page shows a banner that begins with SIMULATED and states that no AWS resource has been created. Account IDs on the overview are the placeholders above. Production health text says a simulated release is waiting for manual approval. The recovery page also runs `review_repository()` against the checkout. That table is a file review, not a sample, and a pass does not mean a bucket exists. The drill rows stay on "not run".
+Every sample page shows a banner that begins with SIMULATED and states that no AWS resource has been created. Account IDs on the overview are the placeholders above. Production health text says a simulated release is waiting for manual approval. The recovery page checks an allowlist of project documents and does not show their contents. A pass does not mean a bucket exists. The drill rows stay on "not run". The Terraform design assertions stay in the local test helper and are not called by the dashboard.
 
 `AppTest` opened every sidebar page during pytest. That test checks that the page renders. It is not a screenshot and it is not a user session in a browser.
 

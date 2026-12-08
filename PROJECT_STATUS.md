@@ -56,6 +56,10 @@ Staging was missing the acknowledgement refusal test. That test was added. All 1
 
 No GitHub repository was published for the internship submission. The dashboard was not published. No demo video was recorded. Nothing was submitted to the Unified Mentor portal.
 
+### Public-readiness audit
+
+The dashboard no longer calls AWS. The recovery page checks ten allowlisted documents and does not show file contents. Pytest after that change: 32 passed. Secret scan: no findings. A browser pass of all eleven pages found the SIMULATED and PLACEHOLDER labels. Details are in `PUBLICATION_SECURITY_REPORT.md`. The app was not published.
+
 ## Remaining, on purpose
 
 - Approving and running bootstrap

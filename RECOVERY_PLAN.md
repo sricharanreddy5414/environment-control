@@ -68,4 +68,4 @@ Workload resources are in one region, `ap-south-1`. This design does not replica
 
 ## Dashboard check
 
-The recovery page runs `review_repository()` against the checkout. That is a file review: keys, encryption, lock files, NAT defaults, public access block, and the three acknowledgement defaults. A passing review means the repository still matches the design. It does not mean a bucket exists.
+The public recovery page checks an allowlist of project documents and does not show their contents. A passing check means those documents are present and did not match the secret or local-path rules. It does not mean a bucket exists. The Terraform design assertions stay in `review_repository()`, which the dashboard does not call.

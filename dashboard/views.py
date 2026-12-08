@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import pandas as pd
@@ -10,8 +9,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from um_platform.cost import budget_variance, environment_share, nat_monthly_estimate
-from um_platform.cost_explorer import fetch_month_to_date, live_mode_enabled, public_error
-from um_platform.design_review import review_repository
+from um_platform.safe_files import review_documentation, verification_summary
 from um_platform.sample_data import (
     DEPLOYMENTS,
     PIPELINE,
@@ -47,7 +45,10 @@ COLORS = {"dev": "#6ea8fe", "staging": "#f5c16c", "prod": "#e38bba"}
 def render() -> None:
     _css()
     page = st.sidebar.radio("Navigate", PAGES, label_visibility="collapsed")
-    st.sidebar.caption("Local-only mode. No AWS account is connected.")
+    st.sidebar.caption(
+        "Public review copy. Every cost, health, and deployment figure is SIMULATED. "
+        "Account IDs are PLACEHOLDER. This app does not call AWS."
+    )
     costs = _costs()
     if page == "Executive overview":
         _overview(costs)
@@ -102,42 +103,43 @@ def _css() -> None:
     )
 
 
-def _banner(costs: dict | None = None) -> None:
-    source = (costs or {}).get("source", "simulated")
-    if source == "cost-explorer":
-        st.markdown(
-            '<div class="live-banner"><strong>COST EXPLORER</strong> '
-            "Month-to-date cost on this page came from AWS. "
-            "Deployment history, health, and the rest of the control plane stay simulated.</div>",
-            unsafe_allow_html=True,
-        )
-        return
-    reason = (costs or {}).get("fallback_reason")
-    extra = f" Live Cost Explorer was not used ({reason})." if reason else ""
+def _banner() -> None:
     st.markdown(
         '<div class="banner"><strong>SIMULATED</strong> '
-        "Figures on this page are local sample data for the internship demonstration. "
-        "No AWS resource has been created from this project."
-        f"{extra}</div>",
+        "Cost, health, and deployment figures on this page are sample data. "
+        "Account IDs are <strong>PLACEHOLDER</strong>. "
+        "No AWS resource has been created, and this app does not call AWS.</div>",
         unsafe_allow_html=True,
     )
 
 
 def _costs() -> dict:
-    snapshot = cost_snapshot()
-    if not live_mode_enabled():
-        return snapshot
-    try:
-        with st.spinner("Reading AWS Cost Explorer"):
-            snapshot["month_to_date"] = fetch_month_to_date()
-        snapshot["source"] = "cost-explorer"
-    except Exception as exc:
-        snapshot["fallback_reason"] = public_error(exc)
-    return snapshot
+    """Sample snapshot only. Host AWS variables are ignored and no client is built."""
+    return cost_snapshot()
 
 
 def _table(frame: pd.DataFrame) -> None:
     st.dataframe(frame, width="stretch", height="content", hide_index=True)
+
+
+def _spend_chart(names: list[str], values: list[float], title: str) -> None:
+    peak = max(values) if values else 1
+    fig = go.Figure(go.Bar(
+        x=names,
+        y=values,
+        marker_color=[COLORS["dev"], COLORS["staging"], COLORS["prod"]],
+        text=[f"${value:.2f} SIMULATED" for value in values],
+        textposition="outside",
+        textfont={"color": "#f5c16c", "size": 14},
+        cliponaxis=False,
+    ))
+    fig.update_yaxes(range=[0, peak * 1.45], title_text="USD (SIMULATED)")
+    st.plotly_chart(
+        _style(fig, title),
+        width="stretch",
+        theme=None,
+        alt="Bar chart of simulated spend. Each environment is labelled with its dollar value.",
+    )
 
 
 def _style(fig: go.Figure, title: str) -> go.Figure:
@@ -155,65 +157,60 @@ def _style(fig: go.Figure, title: str) -> go.Figure:
 
 
 def _overview(costs: dict) -> None:
-    _banner(costs)
+    _banner()
     st.title("Infrastructure control plane")
     st.write(
         "Dev, staging, and production are separate Terraform roots, separate state keys, "
         "and, in the target design, separate AWS accounts. This view is the operating picture "
-        "for that design. Account IDs shown here are placeholders."
+        "for that design."
     )
     summary = fleet_summary(ENVIRONMENTS)
     month = costs["month_to_date"]
     spend = round(sum(item["total"] for item in month.values()), 2)
     left, middle, right, far = st.columns(4)
     left.metric("Environments", summary["total"])
-    middle.metric("Healthy in the simulation", summary["healthy"])
-    right.metric("Needs attention", summary["attention"])
-    far.metric("December month-to-date", f"${spend:.2f}")
-    st.caption(f"Data source: {costs['source'].upper()}. As of {costs['as_of']}.")
+    middle.metric("SIMULATED healthy", summary["healthy"])
+    right.metric("SIMULATED attention", summary["attention"])
+    far.metric("SIMULATED December month-to-date", f"${spend:.2f}")
+    st.caption("Data source: SIMULATED. Account IDs below are PLACEHOLDER. As of the sample date in the cost model.")
 
     names = [ENVIRONMENTS[key]["title"] for key in ("dev", "staging", "prod")]
     values = [month[key]["total"] for key in ("dev", "staging", "prod")]
-    fig = go.Figure(go.Bar(
-        x=names,
-        y=values,
-        marker_color=[COLORS["dev"], COLORS["staging"], COLORS["prod"]],
-        text=[f"${value:.2f}" for value in values],
-        textposition="outside",
-    ))
-    st.plotly_chart(
-        _style(fig, "Simulated month-to-date spend by environment"),
-        width="stretch",
-        theme=None,
-        alt="Bar chart of simulated December spend for development, staging, and production",
-    )
-    st.subheader("Designed account map")
+    _spend_chart(names, values, "SIMULATED month-to-date spend by environment (USD)")
     _table(pd.DataFrame([
-        {"Account": "Management", "Placeholder ID": "111111111111", "Role": "State bootstrap and organization design"},
-        {"Account": "Development", "Placeholder ID": "222222222222", "Role": "Dev workload stack"},
-        {"Account": "Staging", "Placeholder ID": "333333333333", "Role": "Staging workload stack"},
-        {"Account": "Production", "Placeholder ID": "444444444444", "Role": "Production workload stack"},
+        {"Label": "SIMULATED", "Environment": name, "USD": f"${value:.2f}"}
+        for name, value in zip(names, values)
+    ]))
+    st.subheader("Designed account map")
+    st.caption("PLACEHOLDER IDs. They are not AWS account numbers in use.")
+    _table(pd.DataFrame([
+        {"Label": "PLACEHOLDER", "Account": "Management", "ID": "111111111111", "Role": "State bootstrap and organization design"},
+        {"Label": "PLACEHOLDER", "Account": "Development", "ID": "222222222222", "Role": "Dev workload stack"},
+        {"Label": "PLACEHOLDER", "Account": "Staging", "ID": "333333333333", "Role": "Staging workload stack"},
+        {"Label": "PLACEHOLDER", "Account": "Production", "ID": "444444444444", "Role": "Production workload stack"},
     ]))
     avoided = nat_monthly_estimate()
     st.info(
-        f"NAT Gateways are off in every environment. A single gateway is a planning estimate of "
-        f"${avoided:.2f} per month before data processing, and that estimate was not taken from a bill."
+        f"SIMULATED planning estimate only. NAT Gateways are off in every environment. "
+        f"A single gateway is about ${avoided:.2f} per month before data processing. "
+        "That figure was not taken from a bill."
     )
 
 
 def _environment(key: str, costs: dict) -> None:
-    _banner(costs)
+    _banner()
     env = ENVIRONMENTS[key]
     st.title(env["title"])
     st.write(env["health_detail"])
+    st.caption("Health and budget use are SIMULATED. The account ID is a PLACEHOLDER.")
     one, two, three, four = st.columns(4)
-    one.metric("Health", env["health"])
+    one.metric("Health", f"SIMULATED · {env['health']}")
     two.metric("VPC", env["vpc_cidr"])
     three.metric("Encryption", env["encryption"])
     variance = budget_variance(costs["month_to_date"][key]["total"], env["budget_usd"])
-    four.metric("Budget used", f"{variance['percent_used']}%", delta=f"${variance['remaining']:.2f} left")
+    four.metric("SIMULATED budget used", f"{variance['percent_used']}%", delta=f"${variance['remaining']:.2f} left")
     _table(pd.DataFrame([
-            {"Setting": "Placeholder account", "Value": env["account_id"]},
+            {"Setting": "Account ID", "Value": f"PLACEHOLDER {env['account_id']}"},
             {"Setting": "Region", "Value": env["region"]},
             {"Setting": "State key", "Value": env["state_key"]},
             {"Setting": "State bucket placeholder", "Value": env["state_bucket"]},
@@ -240,8 +237,9 @@ def _history() -> None:
     st.write("These rows illustrate how the pipeline would read during a review. They are not GitHub Actions runs.")
     frame = pd.DataFrame(DEPLOYMENTS)
     if frame.empty:
-        st.info("No simulated deployments are recorded.")
+        st.info("No SIMULATED deployments are recorded.")
         return
+    frame.insert(0, "Label", "SIMULATED")
     _table(frame)
     counts = frame.groupby(["environment", "result"]).size().reset_index(name="count")
     fig = go.Figure()
@@ -250,7 +248,7 @@ def _history() -> None:
         fig.add_bar(name=result, x=subset["environment"], y=subset["count"])
     fig.update_layout(barmode="stack")
     st.plotly_chart(
-        _style(fig, "Simulated activity by environment and result"),
+        _style(fig, "SIMULATED activity by environment and result"),
         width="stretch",
         theme=None,
         alt="Stacked bar chart of simulated deployment results",
@@ -261,10 +259,11 @@ def _pipeline() -> None:
     _banner()
     st.title("Promotion pipeline")
     st.write("A change moves from dev to staging to production only when the gates for the target are met.")
+    st.caption("The states below are SIMULATED. No promotion has been executed.")
     columns = st.columns(3)
     for column, stage in zip(columns, PIPELINE):
         with column:
-            st.metric(stage["environment"], stage["state"])
+            st.metric(stage["environment"], f"SIMULATED · {stage['state']}")
             st.write(stage["detail"])
     evidence = {
         "dev": {"tests_pass": True, "opa_pass": True, "change_ticket": True},
@@ -333,28 +332,24 @@ def _policies() -> None:
         hole=0.55,
     ))
     st.plotly_chart(
-        _style(fig, "Simulated policy scenarios"),
+        _style(fig, "SIMULATED policy scenarios"),
         width="stretch",
         theme=None,
         alt="Donut chart of simulated policy pass and fail scenarios",
     )
-    artifact = ROOT / "artifacts" / "last-verification.json"
     st.subheader("Last recorded local verification")
-    if not artifact.is_file():
-        st.info("No artifacts/last-verification.json yet. Run `make verify` to record one.")
+    summary = verification_summary(ROOT)
+    if summary is None:
+        st.info("No public verification summary is available. File contents are not shown.")
         return
-    document = json.loads(artifact.read_text(encoding="utf-8"))
-    st.write(f"Recorded at {document.get('generated_at', 'unknown time')}. {document.get('note', '')}")
-    opa = document.get("opa", {})
-    if isinstance(opa, dict) and "fail" in str(opa):
-        st.json({"opa_exit_code": document.get("opa_exit_code"), "design_review_passed": document.get("design_review_passed")})
-    else:
-        st.json({"opa_exit_code": document.get("opa_exit_code"), "design_review_passed": document.get("design_review_passed")})
+    st.write(f"Recorded at {summary['generated_at']}. {summary['note']}")
+    st.json({"opa_exit_code": summary["opa_exit_code"], "design_review_passed": summary["design_review_passed"]})
 
 
 def _cost_breakdown(costs: dict) -> None:
-    _banner(costs)
+    _banner()
     st.title("Environment cost breakdown")
+    st.caption("Every dollar amount in this section is SIMULATED.")
     month = costs["month_to_date"]
     rows = []
     for key, payload in month.items():
@@ -362,22 +357,31 @@ def _cost_breakdown(costs: dict) -> None:
             rows.append({"Environment": key, "Service": service, "USD": amount})
     frame = pd.DataFrame(rows)
     if frame.empty:
-        st.info("No cost rows are available.")
+        st.info("No SIMULATED cost rows are available.")
         return
+    frame.insert(0, "Label", "SIMULATED")
     _table(frame)
     totals = {key: payload["total"] for key, payload in month.items()}
     shares = environment_share(totals)
+    labels = [f"{ENVIRONMENTS[key]['title']}" for key in shares]
+    amounts = [totals[key] for key in shares]
     fig = go.Figure(go.Pie(
-        labels=list(shares),
-        values=list(totals.values()),
+        labels=labels,
+        values=amounts,
         marker={"colors": [COLORS[key] for key in shares]},
         hole=0.45,
+        texttemplate="%{label}<br>$%{value:.2f} SIMULATED",
+        textinfo="text",
+        textposition="outside",
+        sort=False,
     ))
+    styled = _style(fig, "SIMULATED share of month-to-date spend (USD)")
+    styled.update_layout(margin={"l": 90, "r": 90, "t": 70, "b": 80})
     st.plotly_chart(
-        _style(fig, "Share of month-to-date spend"),
+        styled,
         width="stretch",
         theme=None,
-        alt="Pie chart of spend share by environment",
+        alt="Pie chart of simulated spend. Each environment shows its dollar value outside the slice.",
     )
     variance_rows = []
     for key, payload in month.items():
@@ -388,41 +392,65 @@ def _cost_breakdown(costs: dict) -> None:
 
 
 def _monthly(costs: dict) -> None:
-    _banner(costs)
+    _banner()
     st.title("Monthly cost charts")
-    if costs["source"] == "cost-explorer":
-        st.caption("The history series stays simulated. Only the current month-to-date total can come from Cost Explorer.")
-    else:
-        st.caption("December is month-to-date through 8 December 2026 in the sample, not a full month.")
+    st.caption(
+        "SIMULATED series. December 2026 is month-to-date through 8 December in the sample, not a full month. "
+        "The table lists every environment value."
+    )
     history = costs["history"]
     if not history:
-        st.info("No monthly history is available.")
+        st.info("No SIMULATED monthly history is available.")
         return
+    rows = []
+    for row in history:
+        rows.append({
+            "Label": "SIMULATED",
+            "Month": row["month"] + (" partial" if row["partial"] else ""),
+            "Development USD": f"${row['environments']['dev']:.2f}",
+            "Staging USD": f"${row['environments']['staging']:.2f}",
+            "Production USD": f"${row['environments']['prod']:.2f}",
+            "Combined USD": f"${row['total']:.2f}",
+        })
+    _table(pd.DataFrame(rows))
     fig = go.Figure()
     for key in ("dev", "staging", "prod"):
+        series = [row["environments"][key] for row in history]
         fig.add_scatter(
             name=ENVIRONMENTS[key]["title"],
             x=[row["month"] for row in history],
-            y=[row["environments"][key] for row in history],
-            mode="lines+markers",
+            y=series,
+            mode="lines+markers+text",
+            text=[f"${value:.2f}" for value in series],
+            textposition="top center",
+            textfont={"color": COLORS[key], "size": 11},
             line={"color": COLORS[key]},
+            cliponaxis=False,
         )
+    peak = max(row["environments"][key] for row in history for key in ("dev", "staging", "prod"))
+    fig.update_yaxes(range=[0, peak * 1.45], title_text="USD (SIMULATED)")
     st.plotly_chart(
-        _style(fig, "Monthly environment spend"),
+        _style(fig, "SIMULATED monthly environment spend (USD)"),
         width="stretch",
         theme=None,
-        alt="Line chart of monthly simulated spend for three environments",
+        alt="Line chart of simulated monthly spend. Each point is labelled with its dollar value.",
     )
+    totals = [row["total"] for row in history]
     total = go.Figure(go.Bar(
         x=[row["month"] for row in history],
-        y=[row["total"] for row in history],
+        y=totals,
         marker_color="#8eb6ff",
+        text=[f"${value:.2f} SIMULATED" for value in totals],
+        textposition="outside",
+        textfont={"color": "#f5c16c", "size": 12},
+        cliponaxis=False,
     ))
+    total.update_yaxes(range=[0, max(totals) * 1.35], title_text="USD (SIMULATED)")
     st.plotly_chart(
-        _style(total, "Combined monthly spend"),
+        _style(total, "SIMULATED combined monthly spend (USD)"),
         width="stretch",
         theme=None,
-        alt="Bar chart of combined monthly simulated spend",
+        alt="Bar chart of simulated combined monthly spend with a dollar label on every bar.",
     )
 
 
@@ -430,27 +458,28 @@ def _recovery() -> None:
     _banner()
     st.title("Infrastructure recovery status")
     st.write(
-        "The checks below read the Terraform in this checkout. They confirm the design: "
-        "encrypted S3 state, versioned buckets, separate keys, and S3 lock files. "
-        "They do not prove that a bucket exists."
+        "The table checks an explicit allowlist of project documents. "
+        "It does not open Terraform state, credentials, environment files, private keys, "
+        "or any path outside this project. File contents are not shown. "
+        "A pass does not mean a bucket exists."
     )
     try:
-        checks = review_repository()
-    except Exception as exc:
-        st.error(f"Design review could not read the repository: {exc}")
+        checks = review_documentation(ROOT)
+    except Exception:
+        st.error("The documentation review could not be completed. No file contents are shown.")
         checks = []
     if not checks:
-        st.info("No design checks were produced.")
+        st.info("No documentation checks were produced.")
     else:
         frame = pd.DataFrame(checks)
         frame["passed"] = frame["passed"].map({True: "pass", False: "fail"})
         _table(frame)
         failed = [row for row in checks if not row["passed"]]
         if failed:
-            st.error(f"{len(failed)} design check(s) failed.")
+            st.error(f"{len(failed)} allowlisted documentation check(s) failed.")
         else:
-            st.success(f"All {len(checks)} repository design checks passed.")
-    st.subheader("Simulated recovery drill")
+            st.success(f"All {len(checks)} allowlisted documentation checks passed.")
+    st.subheader("SIMULATED recovery drill")
     _table(pd.DataFrame([
         {"Step": "Identify the state key", "Result": "not run", "Note": "Keys are env/dev, env/staging, and env/prod."},
         {"Step": "Read the lock object", "Result": "not run", "Note": "A stuck lock is <key>.tflock. No lock exists because nothing has been applied."},
