@@ -54,35 +54,31 @@ Pytest’s dashboard test opens every sidebar page in Streamlit’s test runner.
 
 ## 5. GitHub push status
 
-Not done. This clone’s `origin` remote is the workspace repository, not GitHub. No `github.com` remote exists.
-
-GitHub’s connected account is `sricharanreddy5414`. A search for `environment-control` under that user returned no repositories. A lookup of `sri-charan-reddy-sirivella/environment-control` on GitHub returned that GitHub cannot see it: it may be missing, private, or not granted to the Cursor GitHub App. That owner name was not created from here.
+Done. The empty public repository `sricharanreddy5414/environment-control` received `main` as a new branch. `git ls-remote` and the GitHub commit API both report `e76206a7eb0b82163b571f98d46783ddda24b825`. `4aaa9d9c0ff70db64d336c6340de1557ce1d3cbd` is an ancestor of that commit. `dashboard/app.py` and `HOSTING.md` are on `main`. Nothing was force-pushed, and no AWS or Terraform apply was run.
 
 ## 6. Exact GitHub URL
 
-None. No GitHub URL was verified.
+https://github.com/sricharanreddy5414/environment-control
 
-The private Origin repository that does contain `4aaa9d9` is:
+Commit page: https://github.com/sricharanreddy5414/environment-control/commit/e76206a7eb0b82163b571f98d46783ddda24b825
+
+Entrypoint: https://github.com/sricharanreddy5414/environment-control/blob/main/dashboard/app.py
+
+The private Origin repository also contains this history:
 
 https://cursor.com/codebase/sri-charan-reddy-sirivella/environment-control
 
-Fetch after the push reported `main` as `4aaa9d9c0ff70db64d336c6340de1557ce1d3cbd`. That is not a GitHub repository, and Streamlit Community Cloud cannot deploy from it.
-
 ## 7. Streamlit deployment readiness
 
-The app is ready to deploy on Community Cloud once `main` is on GitHub. Entrypoint `dashboard/app.py`, branch `main`, Python 3.12, existing `requirements.txt`, secrets left empty. Simulated labels remain in the dashboard. No public deployment has been run.
+GitHub is ready for Community Cloud. The earlier form errors, “This branch does not exist” and “This file does not exist,” matched the empty repository before this push. Reload the deploy page. Use branch `main`, main file `dashboard/app.py`, Python 3.12, the existing `requirements.txt`, and empty secrets. Simulated labels remain in the dashboard. No public deployment has been run, so there is still no live Streamlit URL.
 
 ## 8. Manual steps
 
-Create the GitHub repository in the browser. Do not send a token or password.
-
-1. Sign in at [github.com/new](https://github.com/new) as the account that should own the internship repository. The account Cursor can see is `sricharanreddy5414`.
-2. Name the repository. If you still want `environment-control`, create it under that GitHub user. `sri-charan-reddy-sirivella/environment-control` is not a GitHub repository this connection can see.
-3. Do not add a README, license, or `.gitignore` in the GitHub form. This project already has them.
-4. Leave the repository without Actions secrets and without AWS keys.
-5. Tell this session the GitHub URL after it exists, or grant the repository to the Cursor GitHub App at [github.com/apps/cursor/installations/new](https://github.com/apps/cursor/installations/new). A normal push can be done then. Do not force-push.
-
-Then follow `HOSTING.md`: [share.streamlit.io](https://share.streamlit.io), the new repository, branch `main`, main file `dashboard/app.py`, Python 3.12, empty secrets.
+1. Reload [share.streamlit.io/deploy](https://share.streamlit.io/deploy).
+2. Keep repository `sricharanreddy5414/environment-control`, branch `main`, and main file path `dashboard/app.py`.
+3. Leave secrets empty. Do not add AWS keys.
+4. Deploy. Open the URL only after Streamlit says the app is running.
+5. Confirm the simulated banner, placeholder account IDs, and all 11 pages. The recovery page should list the ten allowlisted documents and should not show file contents.
 
 ## 9. Public dashboard checklist
 
@@ -101,4 +97,4 @@ Use this only after you paste the real Community Cloud URL. None of these rows h
 
 ## 10. Submission readiness
 
-The local project, the tests, and the hosting commit are ready. Unified Mentor submission is not ready. GitHub is not published, the dashboard has no public URL, and both videos are unrecorded. Links are in `FINAL_SUBMISSION_LINKS.md`.
+GitHub `main` is published at `e76206a7eb0b82163b571f98d46783ddda24b825`. Unified Mentor submission is not complete: Community Cloud has not produced a public dashboard URL, and both videos are unrecorded. Links are in `FINAL_SUBMISSION_LINKS.md`.

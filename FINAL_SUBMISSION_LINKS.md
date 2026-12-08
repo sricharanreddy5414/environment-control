@@ -4,7 +4,9 @@ Filled on 8 December 2026. A line stays blank until that destination has been ve
 
 ## GitHub repository
 
-Not published. No `github.com` remote is configured, and GitHub cannot see `sri-charan-reddy-sirivella/environment-control` with the connected account `sricharanreddy5414`.
+https://github.com/sricharanreddy5414/environment-control
+
+Verified on 8 December 2026. `main` is `e76206a7eb0b82163b571f98d46783ddda24b825`. That history includes the hosting commit `4aaa9d9c0ff70db64d336c6340de1557ce1d3cbd`. `dashboard/app.py` is on that branch. The push was a first push into an empty repository. Nothing was force-pushed.
 
 ## Detailed project report
 
@@ -12,7 +14,7 @@ Not published. No `github.com` remote is configured, and GitHub cannot see `sri-
 
 ## Dashboard
 
-Not deployed. No public Streamlit URL has been opened.
+Not deployed. GitHub now has the app, and Streamlit Community Cloud has not finished a deploy. Reload the deploy form, keep branch `main` and main file `dashboard/app.py`, leave secrets empty, and deploy from there. Do not treat a suggested `*.streamlit.app` name as a live URL until the deploy page shows the app is running.
 
 ## Project explanation video
 
