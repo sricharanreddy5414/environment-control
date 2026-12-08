@@ -1,6 +1,6 @@
 # Project status
 
-Status date: 8 December 2026, 5:22 PM IST. Mode: local only. AWS resources created: none.
+Status date: 8 December 2026, 5:38 PM IST. Mode: local only. AWS resources created: none.
 
 ## Phase summary
 
@@ -47,6 +47,14 @@ Results, including defects the tests found, are in `TEST_REPORT.md`. Pytest: 24 
 ### Phase 11. Documentation
 
 The requested documents are in the repository root, including this file.
+
+### Submission review
+
+On 8 December 2026 the local suite was run again. From 5:35 PM to 5:36 PM IST: fmt clean, 12 validates clean, Terraform tests 28 passed, OPA 19/19, pytest 24 passed, secret scan clean, workflow review clean. The public SSH plan fixture exited 1, which is the expected denial.
+
+Staging was missing the acknowledgement refusal test. That test was added. All 12 roots were tested again and finished at 5:38 PM IST with 29 passed and 0 failed. `SUBMISSION_REPORT.md`, `DEMO_SCRIPT.md`, `COST_GOVERNANCE.md`, `RECOVERY_GUIDE.md`, and `FINAL_SUBMISSION_CHECKLIST.md` record that review. The PDF is `docs/Multi-Environment-IaC-Platform-Report.pdf`.
+
+No GitHub repository was published for the internship submission. The dashboard was not published. No demo video was recorded. Nothing was submitted to the Unified Mentor portal.
 
 ## Remaining, on purpose
 

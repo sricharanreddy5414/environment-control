@@ -19,3 +19,9 @@ run "staging_matches_its_isolation_boundary" {
     error_message = "Staging composition does not match its environment configuration."
   }
 }
+
+run "refuses_to_plan_without_acknowledgement" {
+  command = plan
+
+  expect_failures = [terraform_data.apply_acknowledgement]
+}

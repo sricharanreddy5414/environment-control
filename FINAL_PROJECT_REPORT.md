@@ -38,6 +38,10 @@ The full command list and the defects those commands exposed are in `TEST_REPORT
 
 No AWS account, bucket, VPC, role, budget, or log group was created. No Cost Explorer request was sent. No GitHub Actions run was observed on a hosted runner. Costs in the dashboard are a planning model, documented in `COST_ESTIMATION.md`, not a bill.
 
+## Submission review
+
+A second local pass on 8 December 2026 is recorded in `TEST_REPORT.md`. Terraform tests finished at 5:38 PM IST with 29 passed and 0 failed, after a staging acknowledgement test was added. OPA remained 19/19 and pytest remained 24 passed. The print report is `SUBMISSION_REPORT.md` and `docs/Multi-Environment-IaC-Platform-Report.pdf`. The timed talk is `DEMO_SCRIPT.md`.
+
 ## How to review it
 
 Follow `DEMO_GUIDE.md`. The short path is `opa test policies`, `pytest`, and the Streamlit app on port 8741.

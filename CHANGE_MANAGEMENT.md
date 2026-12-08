@@ -22,8 +22,8 @@ Promotion is dev, then staging, then production. Validation never applies. Produ
 - Environment and state key
 - Whether `confirm_apply` will be set
 - Plan output, or the Terraform test and OPA result if the change is still local
-- Cost impact, using `COST_ESTIMATION.md` until a real bill exists
-- Rollback: previous state version id, or "no remote state yet"
+- Cost impact, using `COST_GOVERNANCE.md` and `COST_ESTIMATION.md` until a real bill exists
+- Rollback: previous state version id, or "no remote state yet". The procedure is in `RECOVERY_GUIDE.md`
 
 ## Separation
 
@@ -33,4 +33,4 @@ Placeholder account IDs and `name_suffix=example` are there so tests are determi
 
 ## Rollback of a workflow
 
-Deploy concurrency groups do not cancel in progress. To stop a bad production apply, cancel the GitHub run before the apply job starts. After an apply has changed real resources, roll back with a state version as described in `RECOVERY_PLAN.md`, then plan again. No such apply has happened.
+Deploy concurrency groups do not cancel in progress. To stop a bad production apply, cancel the GitHub run before the apply job starts. After an apply has changed real resources, roll back with a state version as described in `RECOVERY_GUIDE.md`, then plan again. No such apply has happened.

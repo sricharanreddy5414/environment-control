@@ -1,5 +1,7 @@
 # Demo guide
 
+`DEMO_SCRIPT.md` is the timed 5–7 minute talk, with the words to say and the commands to run. This file is the same path in checklist form.
+
 Use this order in a review. Everything here is local. Do not log in to AWS and do not dispatch a deploy workflow against a real account.
 
 ## 1. Show the safety switches

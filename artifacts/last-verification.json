@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T11:52:59.507450+00:00",
+  "generated_at": "2026-12-08T12:10:35.178945+00:00",
   "command": "opa test policies --format json",
   "opa_exit_code": 0,
   "opa": [
@@ -11,7 +11,7 @@
       },
       "package": "data.terraform.encryption_test",
       "name": "test_rejects_an_unencrypted_volume",
-      "duration": 810239
+      "duration": 1358002
     },
     {
       "location": {
@@ -21,97 +21,7 @@
       },
       "package": "data.terraform.tags_test",
       "name": "test_allows_complete_tags",
-      "duration": 845191
-    },
-    {
-      "location": {
-        "file": "policies/tags_test.rego",
-        "row": 25,
-        "col": 1
-      },
-      "package": "data.terraform.tags_test",
-      "name": "test_rejects_a_missing_cost_center",
-      "duration": 588075
-    },
-    {
-      "location": {
-        "file": "policies/security_groups_test.rego",
-        "row": 16,
-        "col": 1
-      },
-      "package": "data.terraform.security_groups_test",
-      "name": "test_allows_a_group_without_ingress",
-      "duration": 511271
-    },
-    {
-      "location": {
-        "file": "policies/security_groups_test.rego",
-        "row": 25,
-        "col": 1
-      },
-      "package": "data.terraform.security_groups_test",
-      "name": "test_rejects_ssh_from_the_internet",
-      "duration": 496192
-    },
-    {
-      "location": {
-        "file": "policies/security_groups_test.rego",
-        "row": 40,
-        "col": 1
-      },
-      "package": "data.terraform.security_groups_test",
-      "name": "test_allows_https_ingress_from_the_internet",
-      "duration": 420754
-    },
-    {
-      "location": {
-        "file": "policies/main_test.rego",
-        "row": 48,
-        "col": 1
-      },
-      "package": "data.terraform.main_test",
-      "name": "test_aggregated_policy_rejects_public_ssh",
-      "duration": 1647938
-    },
-    {
-      "location": {
-        "file": "policies/s3_public_test.rego",
-        "row": 37,
-        "col": 1
-      },
-      "package": "data.terraform.s3_public_test",
-      "name": "test_rejects_a_bucket_without_a_public_access_block",
-      "duration": 238709
-    },
-    {
-      "location": {
-        "file": "policies/s3_public_test.rego",
-        "row": 33,
-        "col": 1
-      },
-      "package": "data.terraform.s3_public_test",
-      "name": "test_allows_a_fully_blocked_bucket",
-      "duration": 499879
-    },
-    {
-      "location": {
-        "file": "policies/s3_public_test.rego",
-        "row": 41,
-        "col": 1
-      },
-      "package": "data.terraform.s3_public_test",
-      "name": "test_rejects_a_partial_public_access_block",
-      "duration": 459997
-    },
-    {
-      "location": {
-        "file": "policies/s3_public_test.rego",
-        "row": 51,
-        "col": 1
-      },
-      "package": "data.terraform.s3_public_test",
-      "name": "test_rejects_a_public_read_acl",
-      "duration": 480998
+      "duration": 1082894
     },
     {
       "location": {
@@ -121,7 +31,7 @@
       },
       "package": "data.terraform.production_test",
       "name": "test_allows_dev_aes256_without_production_rules",
-      "duration": 484674
+      "duration": 1570785
     },
     {
       "location": {
@@ -131,7 +41,7 @@
       },
       "package": "data.terraform.production_test",
       "name": "test_rejects_an_unapproved_nat_gateway",
-      "duration": 498730
+      "duration": 523362
     },
     {
       "location": {
@@ -141,47 +51,27 @@
       },
       "package": "data.terraform.production_test",
       "name": "test_rejects_an_ec2_instance",
-      "duration": 241831
+      "duration": 365378
     },
     {
       "location": {
-        "file": "policies/production_test.rego",
-        "row": 38,
+        "file": "policies/security_groups_test.rego",
+        "row": 16,
         "col": 1
       },
-      "package": "data.terraform.production_test",
-      "name": "test_allows_a_compliant_production_bucket",
-      "duration": 1113597
+      "package": "data.terraform.security_groups_test",
+      "name": "test_allows_a_group_without_ingress",
+      "duration": 1908288
     },
     {
       "location": {
-        "file": "policies/production_test.rego",
-        "row": 46,
+        "file": "policies/main_test.rego",
+        "row": 48,
         "col": 1
       },
-      "package": "data.terraform.production_test",
-      "name": "test_rejects_force_destroy_in_production",
-      "duration": 1082327
-    },
-    {
-      "location": {
-        "file": "policies/encryption_test.rego",
-        "row": 34,
-        "col": 1
-      },
-      "package": "data.terraform.encryption_test",
-      "name": "test_rejects_a_bucket_without_encryption",
-      "duration": 250597
-    },
-    {
-      "location": {
-        "file": "policies/encryption_test.rego",
-        "row": 30,
-        "col": 1
-      },
-      "package": "data.terraform.encryption_test",
-      "name": "test_allows_aes256",
-      "duration": 389151
+      "package": "data.terraform.main_test",
+      "name": "test_aggregated_policy_rejects_public_ssh",
+      "duration": 609489
     },
     {
       "location": {
@@ -191,7 +81,117 @@
       },
       "package": "data.terraform.main_test",
       "name": "test_compliant_plan_has_no_denials",
-      "duration": 463810
+      "duration": 1146400
+    },
+    {
+      "location": {
+        "file": "policies/s3_public_test.rego",
+        "row": 33,
+        "col": 1
+      },
+      "package": "data.terraform.s3_public_test",
+      "name": "test_allows_a_fully_blocked_bucket",
+      "duration": 704060
+    },
+    {
+      "location": {
+        "file": "policies/s3_public_test.rego",
+        "row": 37,
+        "col": 1
+      },
+      "package": "data.terraform.s3_public_test",
+      "name": "test_rejects_a_bucket_without_a_public_access_block",
+      "duration": 323399
+    },
+    {
+      "location": {
+        "file": "policies/s3_public_test.rego",
+        "row": 41,
+        "col": 1
+      },
+      "package": "data.terraform.s3_public_test",
+      "name": "test_rejects_a_partial_public_access_block",
+      "duration": 499054
+    },
+    {
+      "location": {
+        "file": "policies/encryption_test.rego",
+        "row": 34,
+        "col": 1
+      },
+      "package": "data.terraform.encryption_test",
+      "name": "test_rejects_a_bucket_without_encryption",
+      "duration": 320125
+    },
+    {
+      "location": {
+        "file": "policies/encryption_test.rego",
+        "row": 30,
+        "col": 1
+      },
+      "package": "data.terraform.encryption_test",
+      "name": "test_allows_aes256",
+      "duration": 978751
+    },
+    {
+      "location": {
+        "file": "policies/s3_public_test.rego",
+        "row": 51,
+        "col": 1
+      },
+      "package": "data.terraform.s3_public_test",
+      "name": "test_rejects_a_public_read_acl",
+      "duration": 1195678
+    },
+    {
+      "location": {
+        "file": "policies/production_test.rego",
+        "row": 38,
+        "col": 1
+      },
+      "package": "data.terraform.production_test",
+      "name": "test_allows_a_compliant_production_bucket",
+      "duration": 926055
+    },
+    {
+      "location": {
+        "file": "policies/security_groups_test.rego",
+        "row": 25,
+        "col": 1
+      },
+      "package": "data.terraform.security_groups_test",
+      "name": "test_rejects_ssh_from_the_internet",
+      "duration": 491830
+    },
+    {
+      "location": {
+        "file": "policies/security_groups_test.rego",
+        "row": 40,
+        "col": 1
+      },
+      "package": "data.terraform.security_groups_test",
+      "name": "test_allows_https_ingress_from_the_internet",
+      "duration": 363739
+    },
+    {
+      "location": {
+        "file": "policies/tags_test.rego",
+        "row": 25,
+        "col": 1
+      },
+      "package": "data.terraform.tags_test",
+      "name": "test_rejects_a_missing_cost_center",
+      "duration": 343810
+    },
+    {
+      "location": {
+        "file": "policies/production_test.rego",
+        "row": 46,
+        "col": 1
+      },
+      "package": "data.terraform.production_test",
+      "name": "test_rejects_force_destroy_in_production",
+      "duration": 1086146
     }
   ],
   "design_review_passed": true,

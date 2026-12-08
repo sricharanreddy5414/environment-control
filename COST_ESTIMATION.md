@@ -1,5 +1,7 @@
 # Cost estimation
 
+Governance rules for tags, budgets, and the Cost Explorer switch are in `COST_GOVERNANCE.md`. This file is the planning model those rules use.
+
 No AWS bill exists for this project. The numbers below are a planning model used by the dashboard and by the budget resources. They are not Cost Explorer results. Confirm current `ap-south-1` prices before any apply.
 
 ## Designed footprint

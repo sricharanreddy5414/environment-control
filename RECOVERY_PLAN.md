@@ -1,5 +1,7 @@
 # Recovery plan
 
+The operator steps for a review, and the same recovery design, are also written up in `RECOVERY_GUIDE.md`.
+
 No state file has been written to AWS, so there is no backup to restore yet. This plan describes how the design recovers once a bootstrap has been approved and applied. The dashboard's recovery drill table is simulated and says the steps were not run.
 
 ## Targets

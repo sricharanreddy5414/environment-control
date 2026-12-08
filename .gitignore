@@ -46,3 +46,15 @@ secrets.toml
 
 # Scratch logs from local verification
 artifacts/*.log
+
+# Coverage and crash leftovers
+.coverage
+htmlcov/
+coverage.xml
+errored.tfstate
+.terraform.tfstate.lock.info
+
+# Local AWS profiles and credential files
+.aws/
+credentials
+credentials.json
