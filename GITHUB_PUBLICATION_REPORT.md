@@ -68,33 +68,38 @@ The private Origin repository also contains this history:
 
 https://cursor.com/codebase/sri-charan-reddy-sirivella/environment-control
 
-## 7. Streamlit deployment readiness
+## 7. Streamlit deployment
 
-GitHub is ready for Community Cloud. The earlier form errors, “This branch does not exist” and “This file does not exist,” matched the empty repository before this push. Reload the deploy page. Use branch `main`, main file `dashboard/app.py`, Python 3.12, the existing `requirements.txt`, and empty secrets. Simulated labels remain in the dashboard. No public deployment has been run, so there is still no live Streamlit URL.
+https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app
 
-## 8. Manual steps
+Checked on 8 December 2026 at 6:28 PM IST. An anonymous request receives Streamlit’s session redirect and then the app. A browser session with no sign-in opened the same URL and rendered every sidebar page. Secrets were left empty. No AWS credentials are configured, and the pages say the app does not call AWS.
 
-1. Reload [share.streamlit.io/deploy](https://share.streamlit.io/deploy).
-2. Keep repository `sricharanreddy5414/environment-control`, branch `main`, and main file path `dashboard/app.py`.
-3. Leave secrets empty. Do not add AWS keys.
-4. Deploy. Open the URL only after Streamlit says the app is running.
-5. Confirm the simulated banner, placeholder account IDs, and all 11 pages. The recovery page should list the ten allowlisted documents and should not show file contents.
+## 8. What was checked on the public app
+
+1. Executive overview shows the simulated banner, placeholder account IDs `111111111111`, `222222222222`, `333333333333`, and `444444444444`, and the chart title “SIMULATED month-to-date spend by environment (USD)”.
+2. Development, Staging, and Production each show a placeholder account ID and the designed state key.
+3. Deployment history, Promotion pipeline, Approval gates, and OPA policy results render with simulated labels and no traceback.
+4. Cost breakdown and Monthly cost charts use simulated chart titles. The visible amounts are $0.38, $0.72, and $1.52.
+5. Recovery status says file contents are not shown and that all 10 allowlisted documentation checks passed. The three recovery-drill steps say “not run”.
+6. No access key, private key, or machine path was visible.
+
+At a 1280-pixel-wide window, a few metric cards clip their labels, including “SIMULATED December m…”. The dollar amount under that card remains visible.
 
 ## 9. Public dashboard checklist
 
-Use this only after you paste the real Community Cloud URL. None of these rows have been checked on a public site.
+Checked on https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app on 8 December 2026 at 6:28 PM IST, without signing in.
 
 | Check | Public result |
 | --- | --- |
-| App loads without a login | Not run |
-| SIMULATED banner is visible | Not run |
-| PLACEHOLDER account IDs are visible | Not run |
-| All 11 sidebar pages load | Not run |
-| Cost charts are labeled simulated | Not run |
-| No Cost Explorer values are shown | Not run |
-| Recovery page lists only the ten allowlisted documents and does not show file contents | Not run |
-| No secret or machine path is visible | Not run |
+| App loads without a login | Passed |
+| SIMULATED banner is visible | Passed on all 11 pages |
+| PLACEHOLDER account IDs are visible | Passed on Executive overview and the three environment pages |
+| All 11 sidebar pages load | Passed |
+| Cost charts are labeled simulated | Passed |
+| No Cost Explorer values are shown | Passed. Amounts are the sample model: $0.38, $0.72, $1.52 |
+| Recovery page lists only the ten allowlisted documents and does not show file contents | Passed. “All 10 allowlisted documentation checks passed.” |
+| No secret or machine path is visible | Passed |
 
 ## 10. Submission readiness
 
-GitHub `main` is published at `e76206a7eb0b82163b571f98d46783ddda24b825`. Unified Mentor submission is not complete: Community Cloud has not produced a public dashboard URL, and both videos are unrecorded. Links are in `FINAL_SUBMISSION_LINKS.md`.
+GitHub and the public dashboard are published. Unified Mentor submission still needs the project explanation video and the internship experience video. Links are in `FINAL_SUBMISSION_LINKS.md`.

@@ -6,7 +6,7 @@ Filled on 8 December 2026. A line stays blank until that destination has been ve
 
 https://github.com/sricharanreddy5414/environment-control
 
-Verified on 8 December 2026. `main` is `e76206a7eb0b82163b571f98d46783ddda24b825`. That history includes the hosting commit `4aaa9d9c0ff70db64d336c6340de1557ce1d3cbd`. `dashboard/app.py` is on that branch. The push was a first push into an empty repository. Nothing was force-pushed.
+Verified on 8 December 2026. The first push put `e76206a7eb0b82163b571f98d46783ddda24b825` on `main`. That history includes the hosting commit `4aaa9d9c0ff70db64d336c6340de1557ce1d3cbd` and `dashboard/app.py`. Nothing was force-pushed.
 
 ## Detailed project report
 
@@ -14,7 +14,9 @@ Verified on 8 December 2026. `main` is `e76206a7eb0b82163b571f98d46783ddda24b825
 
 ## Dashboard
 
-Not deployed. GitHub now has the app, and Streamlit Community Cloud has not finished a deploy. Reload the deploy form, keep branch `main` and main file `dashboard/app.py`, leave secrets empty, and deploy from there. Do not treat a suggested `*.streamlit.app` name as a live URL until the deploy page shows the app is running.
+https://environment-control-ibtrauzdevzgubeyc2qvys.streamlit.app
+
+Verified on 8 December 2026 at 6:28 PM IST. The public URL serves the Streamlit app. A browser opened it with no sign-in and loaded all 11 sidebar pages. The simulated banner and placeholder account IDs are visible. The recovery page reports that all 10 allowlisted documentation checks passed and does not show file contents. No AWS call is made.
 
 ## Project explanation video
 
