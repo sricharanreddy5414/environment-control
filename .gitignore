@@ -1,0 +1,48 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+backend.hcl
+*.auto.tfvars
+*.auto.tfvars.json
+
+# A copied break-glass tfvars file would contain an external id. The example file is safe to commit.
+terraform/accounts/cross-account/terraform.tfvars
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# Secrets and local env
+.env
+.env.*
+*.pem
+*.key
+*.p12
+secrets.toml
+.streamlit/secrets.toml
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Scratch logs from local verification
+artifacts/*.log

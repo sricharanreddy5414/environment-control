@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars only on the machine that will run an approved plan.
+# terraform.tfvars is gitignored because the external id must not be committed.
+break_glass_principal_arns = ["arn:aws:iam::111111111111:role/um-management-auditor"]
+break_glass_external_id    = "REPLACE_WITH_A_RANDOM_16_PLUS_CHARACTER_VALUE"

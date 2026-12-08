@@ -1,0 +1,103 @@
+# Development deploy. workflow_dispatch only. This file never applies on push.
+name: Deploy development
+
+"on":
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Plan only, or apply after this manual dispatch
+        required: true
+        type: choice
+        default: plan
+        options:
+          - plan
+          - apply
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-dev
+  cancel-in-progress: false
+
+jobs:
+  precheck:
+    name: Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - name: Install OPA
+        run: |
+          curl -fsSL -o /tmp/opa https://github.com/open-policy-agent/opa/releases/download/v1.23.0/opa_linux_amd64_static
+          sudo install -m 0755 /tmp/opa /usr/local/bin/opa
+      - name: Terraform fmt
+        run: terraform fmt -check -recursive terraform
+      - name: Terraform validate
+        run: |
+          terraform -chdir=terraform/environments/dev init -backend=false -input=false
+          terraform -chdir=terraform/environments/dev validate
+      - name: OPA tests
+        run: opa test policies
+
+  plan:
+    name: Terraform plan
+    needs: precheck
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ap-south-1
+      - name: Require state bucket
+        run: test -n "${{ vars.TF_STATE_BUCKET }}"
+      - name: Init and plan
+        working-directory: terraform/environments/dev
+        run: |
+          terraform init -input=false -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+          terraform plan -input=false -lock-timeout=5m -var="confirm_apply=true" -out=tfplan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tfplan-dev
+          path: terraform/environments/dev/tfplan
+          retention-days: 1
+
+  apply:
+    name: Terraform apply
+    needs: plan
+    if: inputs.action == 'apply'
+    runs-on: ubuntu-latest
+    environment: development
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ap-south-1
+      - uses: actions/download-artifact@v4
+        with:
+          name: tfplan-dev
+          path: terraform/environments/dev
+      - name: Init and apply saved plan
+        working-directory: terraform/environments/dev
+        run: |
+          terraform init -input=false -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+          terraform apply -input=false -lock-timeout=5m tfplan

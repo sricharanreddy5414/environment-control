@@ -1,0 +1,104 @@
+name: Terraform validation
+
+"on":
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Format, validate, and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - name: Terraform fmt
+        run: terraform fmt -check -recursive terraform
+      - name: Terraform validate
+        run: |
+          set -euo pipefail
+          dirs=(
+            terraform/modules/tagging
+            terraform/modules/networking
+            terraform/modules/s3
+            terraform/modules/iam
+            terraform/modules/monitoring
+            terraform/modules/budgets
+            terraform/bootstrap
+            terraform/environments/dev
+            terraform/environments/staging
+            terraform/environments/prod
+            terraform/accounts/organization
+            terraform/accounts/cross-account
+          )
+          for dir in "${dirs[@]}"; do
+            terraform -chdir="$dir" init -backend=false -input=false
+            terraform -chdir="$dir" validate
+          done
+      - name: Terraform test
+        run: |
+          set -euo pipefail
+          dirs=(
+            terraform/modules/tagging
+            terraform/modules/networking
+            terraform/modules/s3
+            terraform/modules/iam
+            terraform/modules/monitoring
+            terraform/modules/budgets
+            terraform/bootstrap
+            terraform/environments/dev
+            terraform/environments/staging
+            terraform/environments/prod
+            terraform/accounts/organization
+            terraform/accounts/cross-account
+          )
+          for dir in "${dirs[@]}"; do
+            terraform -chdir="$dir" test
+          done
+
+  policy:
+    name: OPA tests and plan gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OPA
+        run: |
+          curl -fsSL -o /tmp/opa https://github.com/open-policy-agent/opa/releases/download/v1.23.0/opa_linux_amd64_static
+          sudo install -m 0755 /tmp/opa /usr/local/bin/opa
+          opa version
+      - name: OPA tests
+        run: opa test policies -v
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Plan JSON gate
+        run: |
+          python3 -m pip install -q PyYAML
+          PYTHONPATH=src python3 scripts/opa_check_plan.py testdata/plans/compliant.json
+          if PYTHONPATH=src python3 scripts/opa_check_plan.py testdata/plans/public_ssh.json; then
+            echo "public SSH fixture should have been denied"
+            exit 1
+          fi
+
+  python:
+    name: Python tests, secrets, and workflow review
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python3 -m pip install -r requirements.txt
+      - name: Pytest
+        run: pytest
+      - name: Secret scan
+        run: PYTHONPATH=src python3 scripts/secret_scan.py
+      - name: Workflow review
+        run: PYTHONPATH=src python3 scripts/review_workflows.py

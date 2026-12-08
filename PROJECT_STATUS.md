@@ -1,0 +1,59 @@
+# Project status
+
+Status date: 8 December 2026, 5:22 PM IST. Mode: local only. AWS resources created: none.
+
+## Phase summary
+
+### Phase 1. Initialise
+
+The workspace git repository was already initialised. The project files, Python dependencies, and ignore rules were added. No GitHub repository was created.
+
+### Phase 2. Terraform architecture
+
+Modules and three environment roots are in place. `terraform validate` succeeded for every root. `terraform test` passed 28 assertions with the AWS provider mocked.
+
+### Phase 3. Remote state
+
+Backends use encrypted S3 and `use_lockfile`. Bootstrap is a separate root that refuses to plan unless `confirm_bootstrap=true`. Recovery steps are documented and have not been executed against AWS.
+
+### Phase 4. Multi-account
+
+Organization resources exist and stay at count zero. A test proves that requesting creation with `@example.com` emails fails. The break-glass role requires MFA, an external id, and an IAM role principal. GitHub OIDC trust is pinned to the GitHub environment name.
+
+### Phase 5. OPA
+
+Nineteen policy tests passed. A compliant synthetic plan is allowed. A public SSH rule is denied.
+
+### Phase 6. GitHub Actions
+
+Four workflows are valid YAML. Validation does not apply. Deploy workflows are manual. Production apply depends on the approve job and the `production` environment. These workflows have not run on GitHub.
+
+### Phase 7. Dashboard
+
+The Streamlit app covers the eleven requested sections with Plotly. Sample data is labelled SIMULATED. `AppTest` opened every page without an exception.
+
+### Phase 8. Cost
+
+Budgets are $25, $75, and $200, filtered on the Environment tag. The planning model excludes NAT. Cost Explorer code exists and was not called.
+
+### Phase 9. Security
+
+Public access block, TLS deny, encryption, least-privilege denies, OIDC, and the secret scan are implemented. The secret scan reported no findings.
+
+### Phase 10. Testing
+
+Results, including defects the tests found, are in `TEST_REPORT.md`. Pytest: 24 passed. OPA: 19 passed. Terraform tests: 28 passed. fmt check: clean.
+
+### Phase 11. Documentation
+
+The requested documents are in the repository root, including this file.
+
+## Remaining, on purpose
+
+- Approving and running bootstrap
+- Creating or attaching real AWS accounts
+- Replacing placeholder emails, GitHub org, account IDs, and the bucket suffix
+- Configuring GitHub environment reviewers
+- Any NAT, flow log, EC2, RDS, or Cost Explorer use
+
+Do not treat the dashboard figures as an AWS bill.

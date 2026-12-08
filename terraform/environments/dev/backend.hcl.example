@@ -1,0 +1,3 @@
+# Copy to backend.hcl and replace the bucket after the management-account
+# bootstrap has been approved and applied. Do not commit backend.hcl.
+bucket = "um-iac-tfstate-dev-example"

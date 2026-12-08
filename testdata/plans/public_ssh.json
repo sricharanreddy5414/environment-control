@@ -1,0 +1,25 @@
+{
+  "resource_changes": [
+    {
+      "address": "module.network.aws_vpc_security_group_ingress_rule.ssh",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "change": {
+        "actions": ["create"],
+        "after": {
+          "cidr_ipv4": "0.0.0.0/0",
+          "from_port": 22,
+          "to_port": 22,
+          "ip_protocol": "tcp",
+          "tags": {
+            "Project": "unified-mentor-iac",
+            "Environment": "dev",
+            "Owner": "platform-team",
+            "CostCenter": "CC-UM-DEV",
+            "ManagedBy": "terraform",
+            "DataClassification": "internal"
+          }
+        }
+      }
+    }
+  ]
+}
